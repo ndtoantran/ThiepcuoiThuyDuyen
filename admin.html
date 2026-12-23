@@ -1,0 +1,573 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Khách Mời &amp; Lời Chúc — Thùy Duyên &amp; Đình Toàn (Nhà Gái)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #D25F65;
+      --secondary: #b54b51;
+      --deep: #651212;
+      --accent: #f5c4c8;
+      --bg: #fff6f6;
+      --card: #ffffff;
+      --text: #3a2224;
+      --muted: #7a585b;
+      --green: #1f7a4c;
+      --green-bg: #e8f7ef;
+      --red-bg: #fdecec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #fff5f5 0%, #ffefef 55%, #ffe9e9 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      background: #ffffff;
+      color: var(--secondary);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+    .btn:hover { background: #fff0f1; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--secondary); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 8px 22px rgba(181, 75, 81, 0.06);
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .stat-value.green { color: var(--green); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--accent);
+      background: #ffffff;
+      color: var(--secondary);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(181, 75, 81, 0.07);
+    }
+    .panel[hidden] { display: none; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+    }
+    .input, .select {
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      background: #fffafa;
+      color: var(--text);
+      outline: none;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+    }
+    .input { min-width: 210px; flex: 1; max-width: 320px; }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid #f6e1e3;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-yes { background: var(--green-bg); color: var(--green); }
+    .badge-no { background: var(--red-bg); color: var(--secondary); }
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: #b88488;
+      cursor: pointer;
+      font-size: 0.84rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .del-btn:hover { background: var(--red-bg); color: var(--secondary); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .link-gen-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 560px;
+    }
+    .link-preview {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fff6f6;
+      border: 1px dashed var(--primary);
+      word-break: break-all;
+      font-size: 0.9rem;
+      color: var(--deep);
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: var(--deep);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      z-index: 99;
+    }
+    .toast[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1 class="title">Quản Lý Khách Mời — Thùy Duyên &amp; Đình Toàn (Nhà Gái)</h1>
+        <p class="subtitle">Theo dõi danh sách xác nhận tham dự (RSVP) &amp; lời chúc trực tuyến</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="refresh-btn" class="btn btn-primary">↻ Làm mới dữ liệu</button>
+        <a href="/" class="btn">← Quay lại thiệp cưới</a>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Lượt xác nhận tham dự</div>
+        <div class="stat-value green" id="stat-attending">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Tổng số khách dự kiến</div>
+        <div class="stat-value" id="stat-guests">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Không thể tham dự</div>
+        <div class="stat-value" id="stat-declined">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lời chúc đã gửi</div>
+        <div class="stat-value" id="stat-wishes">0</div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="rsvp">Danh sách tham dự (RSVP)</button>
+      <button type="button" class="tab-btn" data-tab="wishes">Danh sách lời chúc</button>
+      <button type="button" class="tab-btn" data-tab="invite-link">Tạo link mời riêng</button>
+    </nav>
+
+    <!-- TAB 1: RSVP -->
+    <section class="panel" id="panel-rsvp">
+      <div class="toolbar">
+        <div class="filters">
+          <input type="text" id="rsvp-search" class="input" placeholder="Tìm theo tên hoặc ghi chú..." />
+          <select id="rsvp-filter-status" class="select">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="attending">Chắc chắn tham dự</option>
+            <option value="declined">Không thể tham dự</option>
+          </select>
+          <select id="rsvp-filter-side" class="select">
+            <option value="all">Tất cả khách mời</option>
+            <option value="Cô dâu">Nhà Gái (Thùy Duyên)</option>
+            <option value="Chú rể">Nhà Trai (Đình Toàn)</option>
+            <option value="Cả hai">Cả hai bạn</option>
+          </select>
+        </div>
+        <button type="button" id="export-csv-btn" class="btn">⬇ Xuất file Excel (.csv)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Họ và tên</th>
+              <th>Trạng thái</th>
+              <th>Số người</th>
+              <th>Khách của</th>
+              <th>Ghi chú</th>
+              <th>Thời gian</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rsvp-tbody">
+            <tr><td colspan="8" class="empty-state">Đang tải dữ liệu...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: WISHES -->
+    <section class="panel" id="panel-wishes" hidden>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Người gửi</th>
+              <th>Lời chúc</th>
+              <th>Thời gian</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="wishes-tbody">
+            <tr><td colspan="5" class="empty-state">Đang tải dữ liệu...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: PERSONALIZED INVITE LINK -->
+    <section class="panel" id="panel-invite-link" hidden>
+      <div class="link-gen-box">
+        <label for="guest-name-input" style="font-weight:600;color:var(--secondary);">Nhập tên khách mời muốn hiển thị trên phong bì:</label>
+        <input type="text" id="guest-name-input" class="input" style="max-width:100%;" placeholder="Ví dụ: Anh Minh và Gia Đình" />
+        <div class="link-preview" id="generated-link"></div>
+        <div>
+          <button type="button" id="copy-link-btn" class="btn btn-primary">Sao chép link mời</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+    (function () {
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
+      let allRsvps = [];
+      let allWishes = [];
+
+      let toastTimer;
+      function showToast(msg) {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+      }
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function fmtTime(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        const p = (n) => String(n).padStart(2, "0");
+        return `${p(d.getHours())}:${p(d.getMinutes())} · ${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`;
+      }
+
+      function updateStats() {
+        const attending = allRsvps.filter((r) => r.status === "attending");
+        const declined = allRsvps.filter((r) => r.status !== "attending");
+        const guests = attending.reduce((s, r) => s + (Number(r.guests) || 0), 0);
+        $("#stat-attending").textContent = attending.length;
+        $("#stat-guests").textContent = guests;
+        $("#stat-declined").textContent = declined.length;
+        $("#stat-wishes").textContent = allWishes.length;
+      }
+
+      function renderRsvps() {
+        const q = $("#rsvp-search").value.trim().toLowerCase();
+        const st = $("#rsvp-filter-status").value;
+        const side = $("#rsvp-filter-side").value;
+
+        const filtered = allRsvps.filter((r) => {
+          if (st !== "all" && r.status !== st) return false;
+          if (side !== "all" && !(r.side || "").includes(side)) return false;
+          if (q) {
+            const hay = `${r.name} ${r.note} ${r.side}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const tbody = $("#rsvp-tbody");
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="8" class="empty-state">Chưa có khách mời nào phù hợp.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map((r, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td><strong>${esc(r.name)}</strong></td>
+              <td>${r.status === "attending"
+                ? '<span class="badge badge-yes">Tham dự</span>'
+                : '<span class="badge badge-no">Không dự</span>'}</td>
+              <td>${r.status === "attending" ? esc(r.guests) : "0"}</td>
+              <td>${esc(r.side || "-")}</td>
+              <td>${esc(r.note || "-")}</td>
+              <td style="white-space:nowrap;color:var(--muted);">${esc(fmtTime(r.created_at))}</td>
+              <td><button type="button" class="del-btn" data-del-rsvp="${r.id}">Xóa</button></td>
+            </tr>
+          `)
+          .join("");
+
+        $$("[data-del-rsvp]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("Xóa lượt xác nhận này?")) return;
+            const id = btn.dataset.delRsvp;
+            const res = await fetch(`/api/rsvp?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+            if (res.ok) {
+              allRsvps = allRsvps.filter((x) => String(x.id) !== String(id));
+              updateStats();
+              renderRsvps();
+              showToast("Đã xóa lượt xác nhận.");
+            }
+          });
+        });
+      }
+
+      function renderWishes() {
+        const tbody = $("#wishes-tbody");
+        if (!allWishes.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Chưa có lời chúc trực tuyến nào.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = allWishes
+          .map((w, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td><strong>${esc(w.name)}</strong></td>
+              <td>${esc(w.message)}</td>
+              <td style="white-space:nowrap;color:var(--muted);">${esc(fmtTime(w.created_at))}</td>
+              <td><button type="button" class="del-btn" data-del-wish="${w.id}">Xóa</button></td>
+            </tr>
+          `)
+          .join("");
+
+        $$("[data-del-wish]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("Xóa lời chúc này?")) return;
+            const id = btn.dataset.delWish;
+            const res = await fetch(`/api/wishes?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+            if (res.ok) {
+              allWishes = allWishes.filter((x) => String(x.id) !== String(id));
+              updateStats();
+              renderWishes();
+              showToast("Đã xóa lời chúc.");
+            }
+          });
+        });
+      }
+
+      async function loadAll() {
+        try {
+          const [rRes, wRes] = await Promise.all([
+            fetch("/api/rsvp", { cache: "no-store" }),
+            fetch("/api/wishes", { cache: "no-store" })
+          ]);
+          const rData = await rRes.json();
+          const wData = await wRes.json();
+          allRsvps = (rData && Array.isArray(rData.rsvps)) ? rData.rsvps : [];
+          allWishes = (wData && Array.isArray(wData.wishes)) ? wData.wishes : [];
+          updateStats();
+          renderRsvps();
+          renderWishes();
+        } catch (err) {
+          $("#rsvp-tbody").innerHTML = `<tr><td colspan="8" class="empty-state">Không tải được dữ liệu từ máy chủ. Hãy kiểm tra lại đường truyền.</td></tr>`;
+        }
+      }
+
+      // Tabs
+      $$(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.tab;
+          $$(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          $("#panel-rsvp").hidden = tab !== "rsvp";
+          $("#panel-wishes").hidden = tab !== "wishes";
+          $("#panel-invite-link").hidden = tab !== "invite-link";
+        });
+      });
+
+      // Filters
+      $("#rsvp-search").addEventListener("input", renderRsvps);
+      $("#rsvp-filter-status").addEventListener("change", renderRsvps);
+      $("#rsvp-filter-side").addEventListener("change", renderRsvps);
+      $("#refresh-btn").addEventListener("click", () => {
+        loadAll().then(() => showToast("Đã cập nhật danh sách mới nhất"));
+      });
+
+      // Export CSV (UTF-8 BOM cho Excel đọc chuẩn tiếng Việt)
+      $("#export-csv-btn").addEventListener("click", () => {
+        const header = ["STT", "Họ và tên", "Trạng thái", "Số người", "Khách của", "Ghi chú", "Thời gian"];
+        const rows = allRsvps.map((r, i) => [
+          i + 1,
+          r.name,
+          r.status === "attending" ? "Tham dự" : "Không tham dự",
+          r.status === "attending" ? r.guests : 0,
+          r.side || "",
+          r.note || "",
+          fmtTime(r.created_at)
+        ]);
+        const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const csv = "\uFEFF" + [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Danh-Sach-Khach-Moi-Thuy-Duyen-Dinh-Toan.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Đã xuất file Excel (.csv)");
+      });
+
+      // Personalized link generator
+      const baseOrigin = window.location.origin;
+      function updateInviteLink() {
+        const name = $("#guest-name-input").value.trim();
+        const url = name ? `${baseOrigin}/?guest=${encodeURIComponent(name)}` : `${baseOrigin}/`;
+        $("#generated-link").textContent = url;
+      }
+      $("#guest-name-input").addEventListener("input", updateInviteLink);
+      $("#copy-link-btn").addEventListener("click", () => {
+        const text = $("#generated-link").textContent;
+        navigator.clipboard.writeText(text).then(() => showToast("Đã sao chép link mời riêng!"));
+      });
+      updateInviteLink();
+
+      loadAll();
+    })();
+  </script>
+</body>
+</html>
+
