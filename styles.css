@@ -33,91 +33,71 @@ body {
   line-height: 1.5;
 }
 
-body.curtain-locked { overflow: hidden; }
 img { display: block; max-width: 100%; }
 button, input, select { font-family: inherit; color: inherit; }
 
-/* ==================== MÀN MỞ RÈM CON DẤU SONG HỶ ==================== */
-.curtain-screen {
-  position: fixed;
+/* ==================== 2 CÁNH RÈM MỞ TỰ ĐỘNG TRONG HERO (Y HỆT TEMPLATE 29) ==================== */
+.t29-curtain {
+  position: absolute;
   inset: 0;
-  z-index: 120;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: visibility 0.9s ease;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: auto;
 }
 
-.curtain-half {
+.t29-curtain.is-hidden {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.t29-curtain-left,
+.t29-curtain-right {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 50.5%;
   background: var(--rose-bg);
-  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 1.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.curtain-left { left: 0; border-right: 1px solid rgba(255, 255, 255, 0.2); }
-.curtain-right { right: 0; border-left: 1px solid rgba(255, 255, 255, 0.2); }
-
-.curtain-screen.is-opening .curtain-left { transform: translateX(-102%); }
-.curtain-screen.is-opening .curtain-right { transform: translateX(102%); }
-.curtain-screen.is-opening .curtain-seal-btn { opacity: 0; transform: scale(1.15); }
-.curtain-screen.is-hidden { visibility: hidden; pointer-events: none; }
-
-.curtain-seal-btn {
-  position: relative;
-  z-index: 2;
-  background: none;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  color: #ffffff;
-  transition: opacity 0.45s ease, transform 0.45s ease;
+.t29-curtain-left {
+  left: 0;
 }
 
-.curtain-seal-ring {
+.t29-curtain-right {
+  right: 0;
+}
+
+/* Con dấu sáp Song Hỷ 98x98px gắn ngay mép giữa cánh phải, trượt theo cánh phải khi mở */
+.t29-curtain-seal {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
   width: 98px;
   height: 98px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #a5162d, #640715);
-  border: 2px solid rgba(255, 255, 255, 0.78);
-  box-shadow: 0 12px 32px rgba(40, 4, 10, 0.55), inset 0 0 0 5px rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 28px rgba(35, 2, 8, 0.55), inset 0 0 0 6px rgba(255, 255, 255, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: sealPulse 2.2s ease-in-out infinite;
 }
 
-.curtain-seal-char {
+.t29-curtain-seal-char {
   font-family: var(--font-serif);
-  font-size: 2.8rem;
+  font-size: 2.75rem;
   line-height: 1;
   color: #ffffff;
 }
 
-@keyframes sealPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
+.t29-curtain.is-opening .t29-curtain-left {
+  transform: translateX(-105%);
 }
 
-.curtain-couple {
-  font-family: var(--font-script);
-  font-size: 2rem;
-  color: #ffffff;
-  text-shadow: 0 2px 10px rgba(68, 16, 34, 0.35);
-}
-
-.curtain-hint {
-  font-size: 0.78rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  padding: 6px 18px;
-  border-radius: 999px;
-  border: 0.8px solid rgba(255, 255, 255, 0.85);
+.t29-curtain.is-opening .t29-curtain-right {
+  transform: translateX(130%);
 }
 
 /* ==================== KHUNG ĐƠN CỘT 420PX CHUẨN TEMPLATE 29 ==================== */

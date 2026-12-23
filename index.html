@@ -29,26 +29,13 @@
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="curtain-locked">
-  <!-- ==================== MÀN MỞ RÈM CON DẤU SONG HỶ (ĐẶC TRƯNG TEMPLATE 29) ==================== -->
-  <div id="curtain-screen" class="curtain-screen" aria-label="Mở thiệp cưới">
-    <div class="curtain-half curtain-left"></div>
-    <div class="curtain-half curtain-right"></div>
-    <button type="button" id="open-curtain-btn" class="curtain-seal-btn" aria-label="Chạm để mở thiệp">
-      <span class="curtain-seal-ring">
-        <span class="curtain-seal-char">囍</span>
-      </span>
-      <span class="curtain-couple">Thùy Duyên ♥ Đình Toàn</span>
-      <span class="curtain-hint">Chạm để mở thiệp</span>
-    </button>
-  </div>
-
-  <!-- ==================== KHUNG THIỆP ĐƠN CỘT 420PX CHUẨN TEMPLATE 29 (TONE HỒNG) ==================== -->
+<body>
+  <!-- ==================== KHUNG THIỆP ĐƠN CỘT 420PX CHUẨN TEMPLATE 29 ==================== -->
   <main class="t29-page">
     <article class="t29-canvas">
 
-      <!-- ===== SECTION 1: HERO FULL-BLEED ẢNH CƯỚI SỐ 1 ===== -->
-      <header class="t29-hero">
+      <!-- ===== SECTION 1: HERO FULL-BLEED + 2 CÁNH CỬA RÈM ĐỎ ĐÔ MỞ TỰ ĐỘNG (Y HỆT TEMPLATE 29) ===== -->
+      <header class="t29-hero" id="t29-hero">
         <img src="hinhanh/1.jpg" alt="Thùy Duyên &amp; Đình Toàn" class="t29-hero-img" />
         <div class="t29-hero-scrim"></div>
         <div class="t29-hero-text">
@@ -59,6 +46,16 @@
             <span data-person="second-short">Đình Toàn</span>
           </h1>
           <p class="t29-hero-welcome">WELCOME TO OUR WEDDING</p>
+        </div>
+
+        <!-- 2 cánh rèm đỏ đô #840b1e + con dấu Song Hỷ gắn trên mép cánh phải, tự tách ra khi vào trang -->
+        <div id="curtain-screen" class="t29-curtain" aria-hidden="true">
+          <div class="t29-curtain-left"></div>
+          <div class="t29-curtain-right">
+            <div class="t29-curtain-seal">
+              <span class="t29-curtain-seal-char">囍</span>
+            </div>
+          </div>
         </div>
       </header>
 

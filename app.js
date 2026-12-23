@@ -555,13 +555,43 @@
 
   function initCurtain() {
     const screen = $("#curtain-screen");
-    $("#open-curtain-btn").addEventListener("click", () => {
-      screen.classList.add("is-opening");
-      document.body.classList.remove("curtain-locked");
+    let opened = false;
+
+    function openNow() {
+      if (opened) return;
+      opened = true;
+      if (screen) {
+        screen.classList.add("is-opening");
+        setTimeout(() => {
+          screen.classList.add("is-hidden");
+          triggerVisibleReveals();
+        }, 1500);
+      }
+    }
+
+    // Tự động tách 2 cánh rèm đỏ đô + con dấu Song Hỷ ngay khi mở trang (y hệt template29sdsd)
+    setTimeout(openNow, 550);
+
+    // Chạm vào rèm cũng mở ngay và bật nhạc nền
+    if (screen) {
+      screen.addEventListener("click", () => {
+        openNow();
+        if (cfg.music && cfg.music.autoPlayOnOpen) MusicPlayer.start();
+      });
+    }
+
+    // Tự bật nhạc nền ở lần chạm/nhấn đầu tiên trên trang nếu trình duyệt chặn autoplay
+    const startOnFirstGesture = () => {
       if (cfg.music && cfg.music.autoPlayOnOpen) MusicPlayer.start();
-      setTimeout(() => { screen.classList.add("is-hidden"); triggerVisibleReveals(); }, 850);
+      document.removeEventListener("pointerdown", startOnFirstGesture);
+    };
+    document.addEventListener("pointerdown", startOnFirstGesture, { passive: true });
+
+    $("#music-toggle-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.removeEventListener("pointerdown", startOnFirstGesture);
+      MusicPlayer.toggle();
     });
-    $("#music-toggle-btn").addEventListener("click", () => MusicPlayer.toggle());
   }
 
   function initScrollReveal() {
