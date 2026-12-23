@@ -565,12 +565,14 @@
         setTimeout(() => {
           screen.classList.add("is-hidden");
           triggerVisibleReveals();
-        }, 1500);
+        }, 4600);
       }
     }
 
-    // Tự động tách 2 cánh rèm đỏ đô + con dấu Song Hỷ ngay khi mở trang (y hệt template29sdsd)
-    setTimeout(openNow, 550);
+    // Tự động tách 2 cánh rèm đỏ đô + con dấu sáp bướm vàng ngay khi vào trang (4s-4.5s y hệt template29sdsd)
+    requestAnimationFrame(() => {
+      setTimeout(openNow, 250);
+    });
 
     // Chạm vào rèm cũng mở ngay và bật nhạc nền
     if (screen) {
