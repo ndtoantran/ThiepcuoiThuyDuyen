@@ -1,5 +1,5 @@
 /**
- * THIỆP CƯỚI NHÀ GÁI (LỄ VU QUY) — KAT WEDDING EDITORIAL
+ * THIỆP CƯỚI NHÀ GÁI (LỄ VU QUY) — BỐ CỤC 1:1 MẪU TEMPLATE 29 (TONE HỒNG)
  * Cô dâu: Ngô Thùy Duyên & Chú rể: Trần Đình Toàn — 21.02.2027
  */
 
@@ -66,15 +66,13 @@
 
     const params = new URLSearchParams(window.location.search);
     const urlGuest = (params.get("guest") || params.get("khach") || params.get("to") || "").trim();
-    const guestName = urlGuest || cfg.envelope.defaultGuestName;
-    $("#envelope-guest-name").textContent = guestName;
+    const guestName = urlGuest || "Quý Khách";
     $("#main-guest-name").textContent = guestName;
     if (urlGuest) {
       const nameField = $("#guest-name-field");
       if (nameField) nameField.value = urlGuest;
     }
 
-    // Hai họ: Nhà Gái trước, Nhà Trai sau
     const familyOrder = cfg.brideFirst
       ? [
           { role: "NHÀ GÁI", data: cfg.bride },
@@ -97,45 +95,20 @@
       )
       .join("");
 
-    // Lễ Vu Quy & Bữa Cơm Thân Mật
-    $("#ceremony-time-line").textContent = `Được tổ chức vào lúc ${cfg.ceremony.time} - ${cfg.ceremony.weekday}`;
-    $("#ceremony-lunar").textContent = `(${cfg.ceremony.lunarText})`;
+    $("#ceremony-time-line").textContent = `ĐƯỢC TỔ CHỨC VÀO LÚC ${cfg.ceremony.time} - ${cfg.ceremony.weekday.toUpperCase()}`;
+    $("#ceremony-lunar").textContent = `(${cfg.ceremony.lunarText.toUpperCase()})`;
     $("#ceremony-place-title").textContent = cfg.ceremony.placeTitle;
-    $("#ceremony-place-addr").textContent = cfg.ceremony.placeAddress;
+    $("#ceremony-place-addr").textContent = cfg.ceremony.placeAddress.toUpperCase();
     $("#ceremony-map-link").href = cfg.ceremony.mapUrl;
 
-    $("#reception-time-line").textContent = `Được tổ chức vào lúc ${cfg.reception.banquetTime} - ${cfg.reception.banquetWeekday}`;
-    $("#reception-lunar").textContent = `(${cfg.reception.banquetLunarText})`;
+    $("#reception-time-line").textContent = `ĐƯỢC TỔ CHỨC VÀO LÚC ${cfg.reception.banquetTime} - ${cfg.reception.banquetWeekday.toUpperCase()}`;
+    $("#reception-lunar").textContent = `(${cfg.reception.banquetLunarText.toUpperCase()})`;
     $("#venue-name").textContent = cfg.reception.venueName;
-    $("#venue-address").textContent = cfg.reception.venueAddress;
+    $("#venue-address").textContent = cfg.reception.venueAddress.toUpperCase();
     $("#directions-link").href = cfg.reception.googleMapsUrl;
-
-    renderMiniCalendar(cfg.reception.year, cfg.reception.month, cfg.reception.day, cfg.reception.banquetDay);
   }
 
-  /* ==================== 2. MINI CALENDAR ==================== */
-  function renderMiniCalendar(year, month, weddingDay, banquetDay) {
-    const container = $("#mini-calendar");
-    const weekdays = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
-    const firstDayJs = new Date(year, month - 1, 1).getDay();
-    const startOffset = (firstDayJs + 6) % 7;
-    const totalDays = new Date(year, month, 0).getDate();
-
-    let daysHtml = "";
-    for (let i = 0; i < startOffset; i++) daysHtml += `<span class="cal-day"></span>`;
-    for (let d = 1; d <= totalDays; d++) {
-      const cls = d === weddingDay ? " is-wedding-day" : d === banquetDay ? " is-banquet-day" : "";
-      daysHtml += `<span class="cal-day${cls}">${d}</span>`;
-    }
-
-    container.innerHTML = `
-      <div class="cal-header">THÁNG ${pad2(month)} / ${year}</div>
-      <div class="cal-weekdays">${weekdays.map((w) => `<span class="cal-weekday">${w}</span>`).join("")}</div>
-      <div class="cal-days">${daysHtml}</div>
-    `;
-  }
-
-  /* ==================== 3. COUNTDOWN ==================== */
+  /* ==================== 2. COUNTDOWN ==================== */
   function initCountdown() {
     const target = new Date(cfg.reception.isoDate).getTime();
     const elD = $("#cd-days"), elH = $("#cd-hours"), elM = $("#cd-mins"), elS = $("#cd-secs");
@@ -151,7 +124,7 @@
     setInterval(tick, 1000);
   }
 
-  /* ==================== 4. ADD TO CALENDAR (.ICS) ==================== */
+  /* ==================== 3. ADD TO CALENDAR (.ICS) ==================== */
   function initAddToCalendar() {
     $("#add-calendar-btn").addEventListener("click", () => {
       const start = new Date(cfg.reception.isoDate);
@@ -184,7 +157,7 @@
     });
   }
 
-  /* ==================== 5. SHARED LIGHTBOX ==================== */
+  /* ==================== 4. SHARED LIGHTBOX ==================== */
   let activeLightboxList = [];
   let lightboxIdx = 0;
 
@@ -231,7 +204,7 @@
     });
   }
 
-  /* ==================== 5A. CÂU CHUYỆN TÌNH YÊU ==================== */
+  /* ==================== 5. CÂU CHUYỆN TÌNH YÊU ==================== */
   function initLoveStory() {
     const chapters = cfg.loveStory || [];
     const wrap = $("#love-timeline");
@@ -266,7 +239,6 @@
 
           return `
             <article class="story-chapter">
-              <span class="story-chapter-dot" aria-hidden="true">♥</span>
               <span class="story-chapter-tag">${escapeHtml(ch.chapter)}</span>
               <h3 class="story-chapter-title">${escapeHtml(ch.title)}</h3>
               <p class="story-chapter-desc">${escapeHtml(ch.desc)}</p>
@@ -278,8 +250,8 @@
       if (chapters.length > INITIAL_CHAPTERS) {
         toggleBtn.hidden = false;
         toggleBtn.textContent = expanded
-          ? "Thu gọn câu chuyện tình yêu"
-          : `Xem tiếp câu chuyện tình yêu (+${chapters.length - INITIAL_CHAPTERS} chương)`;
+          ? "THU GỌN CÂU CHUYỆN"
+          : `XEM TIẾP CÂU CHUYỆN (+${chapters.length - INITIAL_CHAPTERS} CHƯƠNG)`;
       } else {
         toggleBtn.hidden = true;
       }
@@ -293,7 +265,7 @@
     render();
   }
 
-  /* ==================== 5B. THE ALBUM OF LOVE ==================== */
+  /* ==================== 6. THE ALBUM OF LOVE (6 ẢNH ĐẦU + XEM THÊM) ==================== */
   function initAlbumAndLightbox() {
     const images = cfg.gallery || [];
     if (!images.length) return;
@@ -308,7 +280,7 @@
         .map(
           (img, i) => `
           <button type="button" class="album-item${img.landscape ? " is-landscape" : ""}" data-open-photo="${i}" aria-label="Xem ảnh ${i + 1}">
-            <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption || "Ảnh cưới")}" loading="${i < 3 ? "eager" : "lazy"}" />
+            <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption || "Ảnh cưới")}" loading="${i < 4 ? "eager" : "lazy"}" />
           </button>`
         )
         .join("");
@@ -316,8 +288,8 @@
       if (images.length > INITIAL_COUNT) {
         toggleBtn.hidden = false;
         toggleBtn.textContent = expanded
-          ? "Thu gọn bớt ảnh"
-          : `Xem thêm toàn bộ ảnh cưới (+${images.length - INITIAL_COUNT} ảnh)`;
+          ? "THU GỌN BỚT ẢNH"
+          : `XEM THÊM TOÀN BỘ ẢNH CƯỚI (+${images.length - INITIAL_COUNT} ẢNH)`;
       } else {
         toggleBtn.hidden = true;
       }
@@ -342,7 +314,7 @@
     renderGrid();
   }
 
-  /* ==================== 6. COMBINED RSVP & WISHES ==================== */
+  /* ==================== 7. FORM PILL RSVP & WISHES ==================== */
   function loadLocalWishes() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHES) || "[]");
@@ -361,19 +333,12 @@
 
     const form = $("#combined-form");
     const nameInput = $("#guest-name-field");
-    const countSelect = $("#guest-count-field");
-    const sideSelect = $("#guest-side-field");
+    const relationInput = $("#guest-relation-field");
     const wishInput = $("#guest-wish-field");
-    const extraRow = $("#attend-extra-row");
+    const statusSelect = $("#attend-status-field");
     const submitBtn = $("#combined-submit-btn");
     const feedback = $("#form-feedback");
     const listEl = $("#wishes-list");
-
-    $$('input[name="attend-status"]', form).forEach((radio) => {
-      radio.addEventListener("change", () => {
-        extraRow.style.display = radio.value === "attending" && radio.checked ? "grid" : "none";
-      });
-    });
 
     function getDisplayWishes() {
       const defaults = (cfg.initialWishes || []).slice();
@@ -419,13 +384,12 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = nameInput.value.trim();
-      const status = $('input[name="attend-status"]:checked', form).value;
-      const guests = countSelect.value;
-      const side = sideSelect.value;
+      const side = relationInput.value.trim() || "Khách Nhà Gái";
       const message = wishInput.value.trim();
+      const status = statusSelect.value;
 
       if (!name) {
-        feedback.textContent = "Vui lòng nhập họ và tên của bạn nhé!";
+        feedback.textContent = "Vui lòng nhập tên của bạn nhé!";
         feedback.hidden = false;
         return;
       }
@@ -434,7 +398,7 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "ĐANG GỬI...";
 
-      const rsvpPayload = { name, status, guests, side, note: message.slice(0, 200), updatedAt: new Date().toISOString() };
+      const rsvpPayload = { name, status, guests: status === "attending" ? 1 : 0, side, note: message.slice(0, 200), updatedAt: new Date().toISOString() };
       if (canUseApi) {
         try {
           await fetch("/api/rsvp", {
@@ -489,9 +453,9 @@
     fetchRemoteWishes();
   }
 
-  /* ==================== 7. GIFT MODAL (CÔ DÂU MẶC ĐỊNH) ==================== */
+  /* ==================== 8. GIFT MODAL (CÔ DÂU MẶC ĐỊNH) ==================== */
   function buildOfflineQrSvg(label) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><rect x="20" y="20" width="54" height="54" rx="6" fill="none" stroke="#b95872" stroke-width="8"/><rect x="126" y="20" width="54" height="54" rx="6" fill="none" stroke="#b95872" stroke-width="8"/><rect x="20" y="126" width="54" height="54" rx="6" fill="none" stroke="#b95872" stroke-width="8"/><text x="100" y="108" text-anchor="middle" font-size="22" font-family="serif" fill="#933c55">${label}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><rect x="20" y="20" width="54" height="54" rx="6" fill="none" stroke="#b84467" stroke-width="8"/><rect x="126" y="20" width="54" height="54" rx="6" fill="none" stroke="#b84467" stroke-width="8"/><rect x="20" y="126" width="54" height="54" rx="6" fill="none" stroke="#b84467" stroke-width="8"/><text x="100" y="108" text-anchor="middle" font-size="22" font-family="serif" fill="#962f4f">${label}</text></svg>`;
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
 
@@ -556,7 +520,7 @@
     });
   }
 
-  /* ==================== 8. MUSIC PLAYER ==================== */
+  /* ==================== 9. MUSIC & CURTAIN OPENING ==================== */
   const MusicPlayer = (() => {
     let isPlaying = false;
     function updateUi() {
@@ -589,47 +553,15 @@
     return { start, stop, toggle: () => (isPlaying ? stop() : start()) };
   })();
 
-  /* ==================== 9. ENVELOPE, PETALS & REVEAL ==================== */
-  function initEnvelope() {
-    const screen = $("#envelope-screen");
-    $("#open-envelope-btn").addEventListener("click", () => {
+  function initCurtain() {
+    const screen = $("#curtain-screen");
+    $("#open-curtain-btn").addEventListener("click", () => {
       screen.classList.add("is-opening");
-      document.body.classList.remove("envelope-locked");
+      document.body.classList.remove("curtain-locked");
       if (cfg.music && cfg.music.autoPlayOnOpen) MusicPlayer.start();
-      setTimeout(() => { screen.classList.add("is-hidden"); triggerVisibleReveals(); }, 600);
-    });
-    $("#replay-envelope-btn").addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      screen.classList.remove("is-hidden", "is-opening");
-      document.body.classList.add("envelope-locked");
+      setTimeout(() => { screen.classList.add("is-hidden"); triggerVisibleReveals(); }, 850);
     });
     $("#music-toggle-btn").addEventListener("click", () => MusicPlayer.toggle());
-  }
-
-  function initFallingPetals() {
-    const canvas = $("#petals-canvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const colors = ["#f5c5d2", "#e8a5b8", "#f3d5dd", "#e2b8c4"];
-    let w = 0, h = 0;
-    function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-    function makePetal(randomY) {
-      return { x: Math.random() * w, y: randomY ? Math.random() * h : -18, rx: 4 + Math.random() * 4, ry: 2.5 + Math.random() * 2.8, vy: 0.42 + Math.random() * 0.6, vx: -0.28 + Math.random() * 0.56, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.022, phase: Math.random() * Math.PI * 2, color: colors[Math.floor(Math.random() * colors.length)], alpha: 0.34 + Math.random() * 0.38 };
-    }
-    resize();
-    window.addEventListener("resize", resize);
-    const petals = Array.from({ length: window.innerWidth < 600 ? 12 : 20 }, () => makePetal(true));
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
-      for (const p of petals) {
-        p.phase += 0.014; p.y += p.vy; p.x += p.vx + Math.sin(p.phase) * 0.38; p.rot += p.vrot;
-        if (p.y > h + 20 || p.x < -25 || p.x > w + 25) Object.assign(p, makePetal(false));
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
-        ctx.beginPath(); ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
   }
 
   function initScrollReveal() {
@@ -637,7 +569,7 @@
     if (!("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("is-visible")); return; }
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); obs.unobserve(entry.target); } });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     els.forEach((el) => obs.observe(el));
   }
 
@@ -654,8 +586,7 @@
     initAddToCalendar();
     initCombinedRsvpAndWishes();
     initGiftModal();
-    initEnvelope();
-    initFallingPetals();
+    initCurtain();
     initScrollReveal();
     triggerVisibleReveals();
   });

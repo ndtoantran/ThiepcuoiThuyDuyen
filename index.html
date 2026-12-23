@@ -6,7 +6,7 @@
   <title>Thư Mời Lễ Vu Quy Thùy Duyên ❤️ Đình Toàn</title>
   <meta name="description" content="Trân trọng kính mời Quý Khách đến chung vui Lễ Vu Quy của Ngô Thùy Duyên &amp; Trần Đình Toàn — 21.02.2027." />
 
-  <!-- Open Graph / Xem trước khi gửi link qua Zalo, Messenger, Facebook -->
+  <!-- Open Graph / Zalo & Messenger -->
   <meta property="og:site_name" content="Thiệp Cưới Online — Nhà Gái" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Thư Mời Lễ Vu Quy Thùy Duyên ❤️ Đình Toàn" />
@@ -22,381 +22,267 @@
   <meta name="twitter:description" content="Trân trọng kính mời Quý Khách đến chung vui Lễ Vu Quy ngày 21.02.2027!" />
   <meta name="twitter:image" content="https://thiepcuoithuyduyen.nd-toantran.workers.dev/hinhanh/og-wedding-1.jpg" />
 
+  <!-- Google Fonts chuẩn mẫu template29sdsd (Lora + Great Vibes / Pinyon Script) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="envelope-locked">
-  <!-- Cánh hoa hồng phấn rơi nhẹ -->
-  <canvas id="petals-canvas" class="petals-canvas" aria-hidden="true"></canvas>
+<body class="curtain-locked">
+  <!-- ==================== MÀN MỞ RÈM CON DẤU SONG HỶ (ĐẶC TRƯNG TEMPLATE 29) ==================== -->
+  <div id="curtain-screen" class="curtain-screen" aria-label="Mở thiệp cưới">
+    <div class="curtain-half curtain-left"></div>
+    <div class="curtain-half curtain-right"></div>
+    <button type="button" id="open-curtain-btn" class="curtain-seal-btn" aria-label="Chạm để mở thiệp">
+      <span class="curtain-seal-ring">
+        <span class="curtain-seal-char">囍</span>
+      </span>
+      <span class="curtain-couple">Thùy Duyên ♥ Đình Toàn</span>
+      <span class="curtain-hint">Chạm để mở thiệp</span>
+    </button>
+  </div>
 
-  <!-- ==================== MÀN HÌNH BÌA THIỆP PHONG CÁCH KAT WEDDING ==================== -->
-  <section id="envelope-screen" class="envelope-screen" aria-label="Bìa thiệp cưới nhà gái">
-    <div class="kat-envelope-card">
-      <div class="kat-ribbon-bar" aria-hidden="true">
-        <span class="kat-wax-seal">♥</span>
-      </div>
+  <!-- ==================== KHUNG THIỆP ĐƠN CỘT 420PX CHUẨN TEMPLATE 29 (TONE HỒNG) ==================== -->
+  <main class="t29-page">
+    <article class="t29-canvas">
 
-      <div class="kat-env-photo">
-        <img src="hinhanh/cauhon.jpg" alt="Ngô Thùy Duyên &amp; Trần Đình Toàn" />
-        <div class="kat-env-photo-scrim"></div>
-        <span class="kat-env-tag">LỄ VU QUY · 21.02.2027</span>
-      </div>
-
-      <div class="kat-env-body">
-        <p class="kat-eyebrow">TRÂN TRỌNG BÁO TIN VUI</p>
-        <h2 class="kat-couple-script">
-          <span data-person="first-short">Thùy Duyên</span>
-          <span class="name-heart" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-          </span>
-          <span data-person="second-short">Đình Toàn</span>
-        </h2>
-
-        <div class="kat-guest-box">
-          <p class="kat-guest-label">Trân trọng kính mời</p>
-          <p class="kat-guest-name" id="envelope-guest-name">Quý Khách &amp; Gia Đình</p>
-          <p class="kat-guest-sub">đến chung vui Lễ Vu Quy cùng gia đình</p>
-        </div>
-
-        <button type="button" id="open-envelope-btn" class="kat-primary-btn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-          <span>Mở thiệp cưới</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== NỘI DUNG THIỆP NHÀ GÁI (KAT WEDDING EDITORIAL) ==================== -->
-  <main class="page-wrapper" id="main-invitation">
-    <article class="kat-sheet">
-
-      <!-- ===== SECTION 1: HERO EDITORIAL KAT WEDDING (NỀN NGÀ + ẢNH CƯỚI SỐ 1) ===== -->
-      <header class="kat-hero">
-        <div class="kat-hero-topbar">
-          <span class="kat-hairline-label">LỄ VU QUY</span>
-          <span class="kat-hairline-rule" aria-hidden="true"></span>
-          <span class="kat-hairline-date">21 . 02 . 2027</span>
-        </div>
-
-        <div class="kat-hero-frame">
-          <img src="hinhanh/1.jpg" alt="Ngô Thùy Duyên &amp; Trần Đình Toàn" class="kat-hero-img" />
-          <div class="kat-hero-vignette"></div>
-          <span class="kat-hero-seal" aria-hidden="true">囍</span>
-        </div>
-
-        <div class="kat-hero-caption">
-          <p class="kat-hero-announce">TRÂN TRỌNG BÁO TIN VUI</p>
-          <h1 class="kat-hero-names">
+      <!-- ===== SECTION 1: HERO FULL-BLEED ẢNH CƯỚI SỐ 1 ===== -->
+      <header class="t29-hero">
+        <img src="hinhanh/1.jpg" alt="Thùy Duyên &amp; Đình Toàn" class="t29-hero-img" />
+        <div class="t29-hero-scrim"></div>
+        <div class="t29-hero-text">
+          <p class="t29-hero-date">21.02</p>
+          <h1 class="t29-hero-names">
             <span data-person="first-short">Thùy Duyên</span>
-            <span class="name-heart" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-              </svg>
-            </span>
+            <span class="t29-heart" aria-hidden="true">♥</span>
             <span data-person="second-short">Đình Toàn</span>
           </h1>
-          <p class="kat-hero-sub">WE ARE GETTING MARRIED</p>
+          <p class="t29-hero-welcome">WELCOME TO OUR WEDDING</p>
         </div>
       </header>
 
-      <!-- ===== SECTION 2: QUYẾT ĐỊNH BÊN NHAU TRỌN ĐỜI · SAVE THE DATE (PHẦN 1 ĐƯA SANG) ===== -->
-      <section id="save-the-date" class="sec sec-story reveal">
-        <p class="story-eyebrow">QUYẾT ĐỊNH BÊN NHAU</p>
-        <h2 class="story-script">trọn đời</h2>
+      <!-- ===== SECTION 2: QUYẾT ĐỊNH BÊN NHAU TRỌN ĐỜI · SAVE THE DATE ===== -->
+      <section id="save-the-date" class="t29-sec t29-sec-save reveal">
+        <p class="t29-upper-title">QUYẾT ĐỊNH BÊN NHAU<br />TRỌN ĐỜI</p>
+        <p class="t29-script-sub">Save the date</p>
+        <p class="t29-date-line" id="save-date-full">21.02.2027</p>
 
-        <div class="story-collage">
-          <div class="collage-main" data-open-photo="3">
-            <img src="hinhanh/6.jpg" alt="Thùy Duyên &amp; Đình Toàn" loading="lazy" />
-          </div>
-          <div class="collage-side" data-open-photo="4">
-            <img src="hinhanh/7.jpg" alt="Thùy Duyên &amp; Đình Toàn" loading="lazy" />
-          </div>
-          <span class="collage-badge" aria-hidden="true">♥</span>
+        <!-- Đếm ngược gọn gàng -->
+        <div class="t29-countdown" aria-label="Đếm ngược ngày cưới">
+          <div class="t29-cd-cell"><span id="cd-days">00</span><small>Ngày</small></div>
+          <span class="t29-cd-sep">:</span>
+          <div class="t29-cd-cell"><span id="cd-hours">00</span><small>Giờ</small></div>
+          <span class="t29-cd-sep">:</span>
+          <div class="t29-cd-cell"><span id="cd-mins">00</span><small>Phút</small></div>
+          <span class="t29-cd-sep">:</span>
+          <div class="t29-cd-cell"><span id="cd-secs">00</span><small>Giây</small></div>
         </div>
 
-        <div class="save-date-box">
-          <p class="save-date-script">Save the date</p>
-          <p class="save-date-num" id="save-date-full">21.02.2027</p>
+        <button type="button" class="t29-feature-photo" data-open-photo="3" aria-label="Xem ảnh cưới">
+          <img src="hinhanh/6.jpg" alt="Thùy Duyên &amp; Đình Toàn" loading="lazy" />
+        </button>
 
-          <div class="countdown-row" aria-label="Đếm ngược ngày cưới">
-            <div class="cd-item"><span class="cd-val" id="cd-days">00</span><span class="cd-lbl">Ngày</span></div>
-            <span class="cd-dot">:</span>
-            <div class="cd-item"><span class="cd-val" id="cd-hours">00</span><span class="cd-lbl">Giờ</span></div>
-            <span class="cd-dot">:</span>
-            <div class="cd-item"><span class="cd-val" id="cd-mins">00</span><span class="cd-lbl">Phút</span></div>
-            <span class="cd-dot">:</span>
-            <div class="cd-item"><span class="cd-val" id="cd-secs">00</span><span class="cd-lbl">Giây</span></div>
-          </div>
+        <!-- Đường hoa nét mảnh trắng chuẩn template 29 -->
+        <div class="t29-floral-divider" aria-hidden="true">
+          <svg viewBox="0 0 420 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 44 C78 28, 152 54, 240 42 C292 35, 336 44, 368 38" stroke="rgba(255,255,255,0.82)" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M18 49 C96 36, 174 56, 260 45 C304 39, 344 45, 372 41" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" stroke-linecap="round"/>
+            <g transform="translate(362 32) rotate(-14)" stroke="rgba(255,255,255,0.9)" stroke-width="1.05" fill="rgba(255,255,255,0.08)">
+              <path d="M0 0 C-14 -20, -30 -16, -24 2 C-18 14, -6 10, 0 0 Z"/>
+              <path d="M0 0 C-4 -24, 18 -26, 20 -6 C20 6, 8 8, 0 0 Z"/>
+              <path d="M0 0 C18 -14, 34 2, 18 16 C8 22, -2 12, 0 0 Z"/>
+              <path d="M0 0 C12 18, -6 30, -18 16 C-24 8, -10 2, 0 0 Z"/>
+              <circle cx="0" cy="0" r="3" fill="rgba(255,255,255,0.9)"/>
+            </g>
+          </svg>
         </div>
       </section>
 
-      <!-- ===== SECTION 3: TRÂN TRỌNG KÍNH MỜI & HAI HỌ (NHÀ GÁI TRƯỚC — NHÀ TRAI SAU) ===== -->
-      <section id="invitation" class="sec sec-invite reveal">
-        <div class="kat-section-kicker">
-          <span>TRÂN TRỌNG KÍNH MỜI</span>
-          <span class="kat-hairline-rule" aria-hidden="true"></span>
-        </div>
+      <!-- ===== SECTION 3: TRÂN TRỌNG KÍNH MỜI & HAI GIA ĐÌNH (NHÀ GÁI TRƯỚC) ===== -->
+      <section id="invitation" class="t29-sec t29-sec-invite reveal">
+        <p class="t29-invite-small">TRÂN TRỌNG KÍNH MỜI</p>
+        <p class="t29-guest-script" id="main-guest-name">Quý Khách</p>
+        <div class="t29-dotted-line" aria-hidden="true"></div>
+        <p class="t29-invite-small">DÀNH THỜI GIAN QUÝ GIÁ THAM DỰ LỄ VU QUY</p>
 
-        <div class="invite-frame">
-          <p class="invite-guest-highlight" id="main-guest-name">Quý Khách &amp; Gia Đình</p>
-          <p class="invite-subline">dành thời gian quý giá tham dự <strong>LỄ VU QUY</strong></p>
+        <h2 class="t29-couple-large">
+          <span data-person="first-full">Ngô Thùy Duyên</span>
+          <span class="t29-heart-inline" aria-hidden="true">♥</span>
+          <span data-person="second-full">Trần Đình Toàn</span>
+        </h2>
 
-          <!-- Hai họ: Nhà Gái trước, Nhà Trai sau -->
-          <div class="families-grid" id="families-grid"></div>
-
-          <div class="pink-divider" aria-hidden="true"><span>♥</span></div>
-
-          <div class="couple-formal">
-            <div class="formal-name" data-person="first-full">Ngô Thùy Duyên</div>
-            <div class="name-heart formal-heart" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-              </svg>
-            </div>
-            <div class="formal-name" data-person="second-full">Trần Đình Toàn</div>
-          </div>
-        </div>
-
-        <div class="triptych-row">
-          <button type="button" class="triptych-card" data-open-photo="6" aria-label="Xem ảnh cưới 8">
+        <!-- 2 ảnh dọc song song chuẩn template 29 -->
+        <div class="t29-pair-photos">
+          <button type="button" class="t29-pair-card" data-open-photo="6" aria-label="Xem ảnh cưới 8">
             <img src="hinhanh/8.jpg" alt="Ảnh cưới 8" loading="lazy" />
           </button>
-          <button type="button" class="triptych-card is-center" data-open-photo="7" aria-label="Xem ảnh cưới 9">
+          <button type="button" class="t29-pair-card" data-open-photo="7" aria-label="Xem ảnh cưới 9">
             <img src="hinhanh/9.jpg" alt="Ảnh cưới 9" loading="lazy" />
           </button>
-          <button type="button" class="triptych-card" data-open-photo="8" aria-label="Xem ảnh cưới 10">
-            <img src="hinhanh/10.jpg" alt="Ảnh cưới 10" loading="lazy" />
-          </button>
+        </div>
+
+        <!-- 2 cột Nhà Gái (trái) & Nhà Trai (phải) thẳng hàng dưới 2 ảnh -->
+        <div class="t29-families-grid" id="families-grid"></div>
+
+        <!-- Hoa rum trắng mảnh ở cuối Section 3 -->
+        <div class="t29-calla-accent" aria-hidden="true">
+          <svg viewBox="0 0 36 60" width="28" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 58 C18 42, 17 30, 18 18" stroke="rgba(255,255,255,0.85)" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M18 22 C8 18, 7 6, 17 3 C23 1, 29 8, 25 17 C23 21, 20 22, 18 22 Z" stroke="rgba(255,255,255,0.9)" stroke-width="1.2" fill="rgba(255,255,255,0.12)"/>
+            <path d="M18 18 C18 13, 19 10, 20 8" stroke="rgba(255,255,255,0.95)" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M18 40 C12 38, 9 34, 8 30" stroke="rgba(255,255,255,0.75)" stroke-width="1" stroke-linecap="round"/>
+          </svg>
         </div>
       </section>
 
-      <!-- ===== SECTION 4: LỄ VU QUY & BỮA CƠM THÂN MẬT (TẠI TƯ GIA HỌ NHÀ GÁI) ===== -->
-      <section id="events" class="sec sec-events reveal">
-        <div class="kat-section-kicker">
-          <span>THỜI GIAN &amp; ĐỊA ĐIỂM</span>
-          <span class="kat-hairline-rule" aria-hidden="true"></span>
-        </div>
+      <!-- ===== SECTION 4: LỄ VU QUY & BỮA CƠM THÂN MẬT (2 THẺ KÍNH MỜ CHUẨN TEMPLATE 29) ===== -->
+      <section id="events" class="t29-sec t29-sec-events reveal">
+        <!-- Card 1: Lễ Vu Quy -->
+        <div class="t29-glass-card">
+          <h2 class="t29-event-title">LỄ VU QUY</h2>
+          <p class="t29-event-time" id="ceremony-time-line">ĐƯỢC TỔ CHỨC VÀO LÚC 11:00 - CHỦ NHẬT</p>
+          <div class="t29-event-date" id="ceremony-date-big">21.02.2027</div>
+          <p class="t29-event-lunar" id="ceremony-lunar">(TỨC NGÀY 16 THÁNG 01 NĂM ĐINH MÙI)</p>
 
-        <!-- Sự kiện 1: Lễ Vu Quy -->
-        <div class="event-card">
-          <span class="event-tag">NGHI LỄ NHÀ GÁI</span>
-          <h2 class="event-title">Lễ Vu Quy</h2>
-          <p class="event-time-line" id="ceremony-time-line">Được tổ chức vào lúc 11:00 - Chủ Nhật</p>
-          <div class="event-date-big" id="ceremony-date-big">21.02.2027</div>
-          <p class="event-lunar" id="ceremony-lunar">(Tức ngày 16 tháng 01 năm Đinh Mùi)</p>
-          <div class="event-divider"></div>
-          <p class="event-place-title" id="ceremony-place-title">Tại Tư Gia Họ Nhà Gái</p>
-          <p class="event-place-addr" id="ceremony-place-addr">Thôn Nguyệt Đồng, Xã Tân Minh, Tỉnh Ninh Bình</p>
-          <a id="ceremony-map-link" class="kat-outline-btn" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
+          <div class="t29-pin-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 32" width="20" height="26" fill="#ffffff">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 8.5 12 20 12 20s12-11.5 12-20C24 5.37 18.63 0 12 0zm0 16.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>
             </svg>
-            <span>Xem bản đồ</span>
-          </a>
+          </div>
+
+          <p class="t29-venue-script" id="ceremony-place-title">Tại Tư Gia Họ Nhà Gái</p>
+          <p class="t29-venue-addr" id="ceremony-place-addr">THÔN NGUYỆT ĐỒNG, XÃ TÂN MINH, TỈNH NINH BÌNH</p>
+          <a id="ceremony-map-link" class="t29-outline-pill" target="_blank" rel="noopener noreferrer">XEM BẢN ĐỒ</a>
         </div>
 
-        <!-- Sự kiện 2: Bữa Cơm Thân Mật -->
-        <div class="event-card is-highlight">
-          <span class="event-tag">TIỆC CƯỚI NHÀ GÁI</span>
-          <h2 class="event-title">Bữa Cơm Thân Mật</h2>
-          <p class="event-time-line" id="reception-time-line">Được tổ chức vào lúc 17:00 - Thứ Bảy</p>
-          <div class="event-date-big" id="reception-date-big">20.02.2027</div>
-          <p class="event-lunar" id="reception-lunar">(Tức ngày 15 tháng 01 năm Đinh Mùi)</p>
-          <div class="event-divider"></div>
-          <p class="event-place-title" id="venue-name">Tại Tư Gia Họ Nhà Gái</p>
-          <p class="event-place-addr" id="venue-address">Thôn Nguyệt Đồng, Xã Tân Minh, Tỉnh Ninh Bình</p>
+        <!-- Đường hoa nét mảnh ngăn giữa 2 thẻ -->
+        <div class="t29-floral-divider is-tight" aria-hidden="true">
+          <svg viewBox="0 0 420 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 44 C78 28, 152 54, 240 42 C292 35, 336 44, 368 38" stroke="rgba(255,255,255,0.82)" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M18 49 C96 36, 174 56, 260 45 C304 39, 344 45, 372 41" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" stroke-linecap="round"/>
+            <g transform="translate(362 32) rotate(-14)" stroke="rgba(255,255,255,0.9)" stroke-width="1.05" fill="rgba(255,255,255,0.08)">
+              <path d="M0 0 C-14 -20, -30 -16, -24 2 C-18 14, -6 10, 0 0 Z"/>
+              <path d="M0 0 C-4 -24, 18 -26, 20 -6 C20 6, 8 8, 0 0 Z"/>
+              <path d="M0 0 C18 -14, 34 2, 18 16 C8 22, -2 12, 0 0 Z"/>
+              <path d="M0 0 C12 18, -6 30, -18 16 C-24 8, -10 2, 0 0 Z"/>
+              <circle cx="0" cy="0" r="3" fill="rgba(255,255,255,0.9)"/>
+            </g>
+          </svg>
+        </div>
 
-          <div class="event-actions">
-            <a id="directions-link" class="kat-primary-btn sm" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-              <span>Xem bản đồ</span>
-            </a>
-            <button type="button" id="add-calendar-btn" class="kat-outline-btn">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="18" rx="2"/>
-                <path d="M16 2v4M8 2v4M3 10h18"/>
-              </svg>
-              <span>Lưu lịch</span>
-            </button>
+        <!-- Card 2: Bữa Cơm Thân Mật -->
+        <div class="t29-glass-card">
+          <h2 class="t29-event-title">BỮA CƠM THÂN MẬT</h2>
+          <p class="t29-event-time" id="reception-time-line">ĐƯỢC TỔ CHỨC VÀO LÚC 17:00 - THỨ BẢY</p>
+          <div class="t29-event-date" id="reception-date-big">20.02.2027</div>
+          <p class="t29-event-lunar" id="reception-lunar">(TỨC NGÀY 15 THÁNG 01 NĂM ĐINH MÙI)</p>
+
+          <div class="t29-pin-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 32" width="20" height="26" fill="#ffffff">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 8.5 12 20 12 20s12-11.5 12-20C24 5.37 18.63 0 12 0zm0 16.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>
+            </svg>
+          </div>
+
+          <p class="t29-venue-script" id="venue-name">Tại Tư Gia Họ Nhà Gái</p>
+          <p class="t29-venue-addr" id="venue-address">THÔN NGUYỆT ĐỒNG, XÃ TÂN MINH, TỈNH NINH BÌNH</p>
+          <div class="t29-card-actions">
+            <a id="directions-link" class="t29-outline-pill" target="_blank" rel="noopener noreferrer">XEM BẢN ĐỒ</a>
+            <button type="button" id="add-calendar-btn" class="t29-outline-pill">LƯU LỊCH</button>
           </div>
         </div>
-
-        <div class="mini-calendar" id="mini-calendar" aria-label="Lịch tháng ngày cưới"></div>
       </section>
 
-      <!-- ===== SECTION 5: CÂU CHUYỆN TÌNH YÊU (PHẦN 2 ĐƯA SANG) ===== -->
-      <section id="love-story" class="sec sec-love-story reveal">
-        <p class="album-eyebrow">OUR LOVE STORY</p>
-        <h2 class="album-script">Câu Chuyện Tình Yêu</h2>
-        <p class="story-lead">Hành trình từ những ngày đầu gặp gỡ đến khoảnh khắc về chung một nhà của Thùy Duyên &amp; Đình Toàn</p>
-
-        <div class="love-timeline" id="love-timeline"></div>
-
-        <button type="button" id="story-toggle-btn" class="kat-outline-btn album-toggle-btn" hidden>
-          Xem tiếp câu chuyện tình yêu
+      <!-- ===== SECTION 5: CÂU CHUYỆN TÌNH YÊU (5 CHƯƠNG 2017 - 2027) ===== -->
+      <section id="love-story" class="t29-sec t29-sec-story reveal">
+        <p class="t29-kicker">OUR LOVE STORY</p>
+        <h2 class="t29-script-heading">Câu Chuyện Tình Yêu</h2>
+        <div class="t29-timeline" id="love-timeline"></div>
+        <button type="button" id="story-toggle-btn" class="t29-outline-pill t29-more-btn" hidden>
+          XEM TIẾP CÂU CHUYỆN TÌNH YÊU
         </button>
       </section>
 
-      <!-- ===== SECTION 6: THE ALBUM OF LOVE (PHẦN 3 ĐƯA SANG) ===== -->
-      <section id="album" class="sec sec-album reveal">
-        <p class="album-eyebrow">KHOẢNH KHẮC HẠNH PHÚC</p>
-        <h2 class="album-script">The Album Of Love</h2>
-
-        <div class="album-grid" id="album-grid"></div>
-
-        <button type="button" id="album-toggle-btn" class="kat-outline-btn album-toggle-btn" hidden>
-          Xem thêm toàn bộ ảnh cưới
+      <!-- ===== SECTION 6: THE ALBUM OF LOVE (LƯỚI 2 CỘT CHUẨN TEMPLATE 29) ===== -->
+      <section id="album" class="t29-sec t29-sec-album reveal">
+        <h2 class="t29-script-heading">The Album Of Love</h2>
+        <div class="t29-album-grid" id="album-grid"></div>
+        <button type="button" id="album-toggle-btn" class="t29-outline-pill t29-more-btn" hidden>
+          XEM THÊM TOÀN BỘ ẢNH CƯỚI
         </button>
       </section>
 
-      <!-- ===== SECTION 7: GỬI LỜI CHÚC & XÁC NHẬN + QUÀ MỪNG CƯỚI ===== -->
-      <section id="rsvp-wishes" class="sec sec-rsvp reveal">
-        <div class="kat-section-kicker">
-          <span>XÁC NHẬN &amp; LỜI CHÚC</span>
-          <span class="kat-hairline-rule" aria-hidden="true"></span>
-        </div>
-
-        <h2 class="sec-heading">GỬI LỜI CHÚC &amp; XÁC NHẬN</h2>
-        <p class="sec-desc">
-          Hãy xác nhận sự có mặt của Quý Khách để gia đình nhà gái chuẩn bị đón tiếp một cách chu đáo nhất. Trân trọng!
+      <!-- ===== SECTION 7: GỬI LỜI CHÚC & XÁC NHẬN + QUÀ MỪNG CƯỚI (4 Ô PILL + 2 NÚT TRẮNG) ===== -->
+      <section id="rsvp-wishes" class="t29-sec t29-sec-rsvp reveal">
+        <p class="t29-rsvp-prompt">
+          HÃY XÁC NHẬN SỰ CÓ MẶT CỦA QUÝ KHÁCH ĐỂ GIA ĐÌNH CHÚNG TÔI CHUẨN BỊ ĐÓN TIẾP MỘT CÁCH CHU ĐÁO NHẤT. TRÂN TRỌNG!
         </p>
 
-        <form id="combined-form" class="rsvp-card-form" novalidate>
-          <div class="form-field">
-            <label for="guest-name-field">Họ và tên của bạn *</label>
-            <input type="text" id="guest-name-field" class="kat-input" placeholder="Nhập tên của bạn..." maxlength="80" required />
+        <form id="combined-form" class="t29-form" novalidate>
+          <input type="text" id="guest-name-field" class="t29-pill-input" placeholder="Tên của bạn là gì?" maxlength="80" required />
+          <input type="text" id="guest-relation-field" class="t29-pill-input" placeholder="Bạn là gì của Dâu Rể?" maxlength="60" />
+          <input type="text" id="guest-wish-field" class="t29-pill-input" placeholder="Gửi lời chúc đến Dâu Rể" maxlength="500" />
+          <div class="t29-select-wrap">
+            <select id="attend-status-field" class="t29-pill-input t29-select">
+              <option value="attending">Có, chắc chắn rồi</option>
+              <option value="declined">Xin lỗi, tôi không thể tham dự :((</option>
+            </select>
           </div>
 
-          <div class="form-field">
-            <label>Bạn có tham dự không?</label>
-            <div class="attend-options">
-              <label class="attend-option">
-                <input type="radio" name="attend-status" value="attending" checked />
-                <span>Có, chắc chắn rồi</span>
-              </label>
-              <label class="attend-option">
-                <input type="radio" name="attend-status" value="declined" />
-                <span>Xin lỗi, tôi không thể tham dự :((</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="form-row-2" id="attend-extra-row">
-            <div class="form-field">
-              <label for="guest-count-field">Số người tham dự</label>
-              <select id="guest-count-field" class="kat-input">
-                <option value="1">1 người</option>
-                <option value="2" selected>2 người</option>
-                <option value="3">3 người</option>
-                <option value="4">4 người</option>
-                <option value="5">5 người trở lên</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="guest-side-field">Khách mời của</label>
-              <select id="guest-side-field" class="kat-input">
-                <option value="Cô dâu (Thùy Duyên)">Nhà Gái (Thùy Duyên)</option>
-                <option value="Chú rể (Đình Toàn)">Nhà Trai (Đình Toàn)</option>
-                <option value="Cả hai">Cả hai bạn</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label for="guest-wish-field">Gửi lời chúc đến cô dâu &amp; chú rể</label>
-            <textarea id="guest-wish-field" class="kat-input kat-textarea" rows="3" placeholder="Viết lời chúc ngọt ngào gửi đến Thùy Duyên &amp; Đình Toàn..." maxlength="500"></textarea>
-          </div>
-
-          <button type="submit" id="combined-submit-btn" class="kat-primary-btn full-width">
+          <button type="submit" id="combined-submit-btn" class="t29-white-pill-btn">
             GỬI LỜI CHÚC &amp; XÁC NHẬN
           </button>
+          <button type="button" id="open-gift-btn" class="t29-white-pill-btn">
+            GỬI QUÀ MỪNG CƯỚI
+          </button>
 
-          <p class="form-feedback" id="form-feedback" role="status" hidden></p>
+          <p class="t29-form-feedback" id="form-feedback" role="status" hidden></p>
         </form>
 
-        <div class="gift-cta-wrap">
-          <button type="button" id="open-gift-btn" class="kat-outline-btn gift-btn">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
-              <polyline points="20 12 20 22 4 22 4 12"/>
-              <rect x="2" y="7" width="20" height="5"/>
-              <line x1="12" y1="22" x2="12" y2="7"/>
-              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
-              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
-            </svg>
-            <span>GỬI QUÀ MỪNG CƯỚI</span>
-          </button>
-        </div>
-
-        <div class="wishes-wall">
-          <h3 class="wishes-wall-title">Sổ Lưu Bút</h3>
-          <div class="wishes-list" id="wishes-list" aria-live="polite"></div>
+        <!-- Sổ lời chúc trực tuyến -->
+        <div class="t29-wishes-box">
+          <p class="t29-wishes-title">SỔ LƯU BÚT</p>
+          <div class="t29-wishes-list" id="wishes-list" aria-live="polite"></div>
         </div>
       </section>
 
-      <!-- ===== SECTION 8: LỜI CẢM ƠN & ẢNH KẾT THANK YOU ===== -->
-      <section class="sec sec-thankyou reveal">
-        <div class="thankyou-card">
-          <h2 class="thankyou-script">Lời cảm ơn!</h2>
-          <p class="thankyou-text">
+      <!-- ===== SECTION 8: LỜI CẢM ƠN (ẢNH FULL-BLEED + DẢI HỒNG MỜ CHUẨN TEMPLATE 29) ===== -->
+      <section class="t29-sec-thankyou reveal">
+        <img src="hinhanh/13.jpg" alt="Cảm ơn quý khách" class="t29-thankyou-img" loading="lazy" />
+        <div class="t29-thankyou-band">
+          <h2 class="t29-thankyou-title">Lời cảm ơn!</h2>
+          <p class="t29-thankyou-msg">
             Cảm ơn quý khách đã dành tình cảm cho gia đình chúng tôi! Sự hiện diện của quý khách chính là món quà ý nghĩa nhất, gia đình chúng tôi vô cùng trân quý khi được cùng quý khách chia sẻ niềm hạnh phúc trong ngày trọng đại này.
           </p>
         </div>
       </section>
 
-      <footer class="sec-closing">
-        <img src="hinhanh/13.jpg" alt="Cảm ơn quý khách" class="closing-bg-img" loading="lazy" />
-        <div class="closing-overlay"></div>
-        <div class="closing-top">
-          <p class="closing-script">Thank you!</p>
-          <p class="closing-sub">Rất hân hạnh được đón tiếp!</p>
-        </div>
-        <div class="closing-bottom">
-          <p class="closing-couple">
-            <span data-person="first-short">Thùy Duyên</span>
-            <span class="closing-heart" aria-hidden="true">♥</span>
-            <span data-person="second-short">Đình Toàn</span>
-          </p>
-          <p class="closing-date">21 . 02 . 2027</p>
-        </div>
+      <!-- ===== SECTION 9: FOOTER BAR ===== -->
+      <footer class="t29-footer">
+        <p class="t29-footer-script">Thank you!</p>
+        <p class="t29-footer-sub">Rất hân hạnh được đón tiếp! · Thùy Duyên ♥ Đình Toàn</p>
       </footer>
 
     </article>
   </main>
 
-  <!-- ==================== NÚT ĐIỀU KHIỂN NỔI ==================== -->
-  <div class="floating-controls" aria-label="Điều khiển nhanh">
+  <!-- ==================== NÚT NHẠC NỀN TRÒN TRẮNG VIỀN HỒNG (CHUẨN TEMPLATE 29) ==================== -->
+  <div class="t29-floating-music">
     <div id="music-now-playing" class="music-pill" hidden>
-      <span class="music-pill-dot" aria-hidden="true">♪</span>
+      <span>♪</span>
       <span id="music-track-label">Nothing's Gonna Change My Love For You</span>
     </div>
-    <button type="button" id="music-toggle-btn" class="floating-btn music-btn" aria-label="Bật / tắt nhạc nền" title="Nothing's Gonna Change My Love For You">
-      <svg class="icon-music-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+    <button type="button" id="music-toggle-btn" class="t29-music-btn" aria-label="Bật / tắt nhạc nền" title="Nothing's Gonna Change My Love For You">
+      <svg class="icon-music-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="6" cy="18" r="3"/>
         <circle cx="18" cy="16" r="3"/>
       </svg>
-      <svg class="icon-music-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+      <svg class="icon-music-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="6" cy="18" r="3"/>
         <circle cx="18" cy="16" r="3"/>
         <line x1="2" y1="2" x2="22" y2="22" stroke-linecap="round"/>
-      </svg>
-    </button>
-    <button type="button" id="replay-envelope-btn" class="floating-btn secondary-float-btn" aria-label="Xem lại bìa thiệp" title="Xem lại bìa thiệp">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
-        <rect x="2" y="4" width="20" height="16" rx="2"/>
-        <path d="M22 6l-10 7L2 6" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </button>
   </div>
@@ -407,22 +293,16 @@
       <button type="button" class="modal-close" data-close-modal="gift-modal" aria-label="Đóng">&times;</button>
       <h3 class="modal-title" id="gift-modal-title">GỬI MỪNG CƯỚI</h3>
       <p class="modal-subtitle">Quét mã QR hoặc sao chép số tài khoản bên dưới</p>
-
       <div class="gift-tabs" role="tablist">
-        <button type="button" class="gift-tab active" data-gift-tab="bride" role="tab" aria-selected="true">
-          Mừng cưới Cô Dâu
-        </button>
-        <button type="button" class="gift-tab" data-gift-tab="groom" role="tab" aria-selected="false">
-          Mừng cưới Chú Rể
-        </button>
+        <button type="button" class="gift-tab active" data-gift-tab="bride" role="tab" aria-selected="true">Mừng cưới Cô Dâu</button>
+        <button type="button" class="gift-tab" data-gift-tab="groom" role="tab" aria-selected="false">Mừng cưới Chú Rể</button>
       </div>
-
       <div id="gift-panels"></div>
     </div>
   </div>
 
   <!-- ==================== LIGHTBOX ==================== -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh kích thước lớn" hidden>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" hidden>
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng">&times;</button>
     <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Ảnh trước">
       <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
