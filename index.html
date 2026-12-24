@@ -25,7 +25,7 @@
   <!-- Google Fonts chuẩn mẫu template29sdsd (Lora + Pinyon Script) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&family=Pinyon+Script&family=Prata&family=Whisper&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -51,7 +51,33 @@
   <main class="t29-page">
     <article class="t29-canvas">
 
-      <!-- ===== SECTION 1: HERO FULL-BLEED + 2 CÁNH RÈM HỒNG TÍM & CON DẤU SÁP CHỮ T D LỒNG NHAU (Y HỆT TEMPLATE 29) ===== -->
+      <!-- ===== MẶT NGOÀI BAO THIỆP: chạm để mở, tách đôi sang 2 bên (nửa phải được app.js nhân bản từ nửa trái) ===== -->
+      <div id="curtain-screen" class="t29-curtain">
+        <div class="t29-curtain-left">
+          <div class="cover-face" aria-hidden="true">
+            <p class="cover-save"><span>SAVE</span><em>The</em><span>DATE</span></p>
+            <div class="cover-art">
+              <img src="hinhanh/mau-nuoc-hong.webp" alt="" class="cover-paint" />
+              <p class="cover-date"><span data-cover="day">21.02</span><span data-cover="year">2027</span></p>
+              <p class="cover-names">
+                <span data-person="first-short">Thùy Duyên</span>
+                <svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20 C5 14.5 2 11 2 7 C2 3.8 4.4 2 7 2 C9.3 2 11.2 3.4 12 5.6 C12.8 3.4 14.7 2 17 2 C19.6 2 22 3.8 22 7 C22 11 19 14.5 12 20Z"/></svg>
+                <span data-person="second-short">Đình Toàn</span>
+              </p>
+            </div>
+            <p class="cover-invite">TRÂN TRỌNG KÍNH MỜI:</p>
+            <p class="cover-guest" data-cover="guest">Quý Khách</p>
+          </div>
+        </div>
+        <div class="t29-curtain-right">
+          <button type="button" class="t29-curtain-seal" id="open-invite-btn" aria-label="Chạm để mở thiệp">
+              <img src="hinhanh/dau-sap-td.webp" alt="" width="124" height="124" fetchpriority="high" />
+            </button>
+        </div>
+        <p class="t29-curtain-hint" aria-hidden="true">Chạm để mở thiệp</p>
+      </div>
+
+      <!-- ===== SECTION 1: HERO FULL-BLEED ===== -->
       <header class="t29-hero" id="t29-hero">
         <img src="hinhanh/6.jpg" alt="Thùy Duyên &amp; Đình Toàn" class="t29-hero-img" />
         <div class="t29-hero-scrim"></div>
@@ -63,17 +89,6 @@
             <span data-person="second-short">Đình Toàn</span>
           </h1>
           <p class="t29-hero-welcome anim-fade-up">WELCOME TO OUR WEDDING</p>
-        </div>
-
-        <!-- 2 cánh rèm hồng tím + con dấu sáp chữ T D gắn mép cánh phải (khách chạm mới mở, 4s-4.5s) -->
-        <div id="curtain-screen" class="t29-curtain">
-          <div class="t29-curtain-left"></div>
-          <div class="t29-curtain-right">
-            <button type="button" class="t29-curtain-seal" id="open-invite-btn" aria-label="Chạm để mở thiệp">
-              <img src="hinhanh/dau-sap-td.webp" alt="" width="124" height="124" fetchpriority="high" />
-            </button>
-          </div>
-          <p class="t29-curtain-hint" aria-hidden="true">Chạm để mở thiệp</p>
         </div>
       </header>
 

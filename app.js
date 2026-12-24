@@ -68,6 +68,14 @@
     const urlGuest = (params.get("guest") || params.get("khach") || params.get("to") || "").trim();
     const guestName = urlGuest || "Quý Khách";
     $("#main-guest-name").textContent = guestName;
+
+    // Mặt ngoài bao thiệp
+    $('[data-cover="day"]').textContent = fullDate.slice(0, 5);
+    $('[data-cover="year"]').textContent = cfg.reception.year;
+    const coverGuest = $('[data-cover="guest"]');
+    coverGuest.textContent = guestName;
+    // Tên khách dài thì thu chữ lại cho vừa một dòng
+    if (guestName.length > 24) coverGuest.style.fontSize = `${Math.max(14, Math.round((26 * 24) / guestName.length))}px`;
     if (urlGuest) {
       const nameField = $("#guest-name-field");
       if (nameField) nameField.value = urlGuest;
@@ -570,6 +578,17 @@
     const screen = $("#curtain-screen");
     const root = document.documentElement;
     let opened = false;
+
+    // Nửa phải dùng lại đúng nội dung nửa trái để khi mở thiệp tách đôi liền mạch
+    $(".t29-curtain-right", screen).prepend($(".cover-face", screen).cloneNode(true));
+
+    // Đợi font tải xong mới hiện chữ (tối đa 2 giây) để chữ không bị nhảy
+    const showCover = () => screen.classList.add("is-ready");
+    setTimeout(showCover, 2000);
+    if (document.fonts && document.fonts.load) {
+      Promise.all(["Whisper", "Prata", "Montserrat", "Pinyon Script"].map((f) => document.fonts.load(`20px "${f}"`, "Đình Toàn 21")))
+        .then(showCover, showCover);
+    }
 
     // Chờ khách chạm mới mở: khóa cuộn và luôn bắt đầu từ đầu thiệp
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
