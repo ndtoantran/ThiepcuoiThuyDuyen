@@ -539,6 +539,78 @@
   const MusicPlayer = (() => {
     let isPlaying = false;
     let pillTimer = null;
+
+    /* --- Trình phát YouTube (luôn hiện khi đang phát, tắt nhạc thì ẩn) --- */
+    const music = cfg.music || {};
+    const ytId = (music.youtubeId || "").trim();
+    const ytFrom = Number(music.youtubeStart) || 0;
+    const ytTo = Number(music.youtubeEnd) || 0;
+    const ytVol = typeof music.volume === "number" ? music.volume : 65;
+    let yt = null;
+    let ytReady = false;
+    let wanted = false; // khách muốn nghe nhưng video chưa sẵn sàng
+    let hintTimer = null;
+
+    const ytLabel = (text) => { $("#yt-label").textContent = text; };
+
+    function ytPlay() {
+      wanted = true;
+      $("#yt-box").classList.remove("is-off");
+      ytLabel(`♪ ${music.trackTitle || ""}`);
+      if (ytReady) yt.playVideo();
+      // Điện thoại chặn tự phát thì nhắc khách bấm vào video
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => { if (wanted && !isPlaying) ytLabel("Chạm video để nghe nhạc"); }, 4000);
+    }
+
+    function ytStop() {
+      wanted = false;
+      clearTimeout(hintTimer);
+      if (ytReady) yt.pauseVideo();
+      $("#yt-box").classList.add("is-off");
+      isPlaying = false;
+      updateUi();
+    }
+
+    // Lặp lại đoạn đã chọn, to dần lúc vào và nhỏ dần lúc hết
+    function ytTick() {
+      if (!isPlaying) return;
+      const t = yt.getCurrentTime();
+      if (ytTo && (t >= ytTo || t < ytFrom - 2)) { yt.seekTo(ytFrom, true); return; }
+      const fade = Math.min(1, (t - ytFrom) / 2, ytTo ? (ytTo - t) / 3 : 1);
+      yt.setVolume(Math.round(ytVol * Math.max(0.05, fade)));
+    }
+
+    function initYoutube() {
+      if (!ytId) return;
+      $("#yt-box").hidden = false;
+      $("#yt-box").classList.add("is-off");
+      $("#yt-close").addEventListener("click", (e) => { e.stopPropagation(); ytStop(); });
+      window.onYouTubeIframeAPIReady = () => {
+        yt = new window.YT.Player("yt-player", {
+          width: 200,
+          height: 200,
+          videoId: ytId,
+          playerVars: { start: ytFrom, playsinline: 1, rel: 0 },
+          events: {
+            onReady: () => { ytReady = true; if (wanted) yt.playVideo(); },
+            onStateChange: ({ data }) => {
+              if (data === 0 && wanted) { yt.seekTo(ytFrom, true); yt.playVideo(); return; }
+              if (data !== 1 && data !== 2) return;
+              isPlaying = data === 1;
+              if (isPlaying) { wanted = true; ytLabel(`♪ ${music.trackTitle || ""}`); }
+              updateUi();
+            },
+            onError: ytStop
+          }
+        });
+        setInterval(ytTick, 250);
+      };
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    }
+
     function updateUi() {
       const btn = $("#music-toggle-btn");
       const pill = $("#music-now-playing");
@@ -547,13 +619,14 @@
       if (label && cfg.music && cfg.music.trackTitle) label.textContent = cfg.music.trackTitle;
       // Tên bài hát chỉ hiện vài giây để không che chữ
       clearTimeout(pillTimer);
-      if (pill) {
+      if (pill && !ytId) {
         pill.hidden = !isPlaying;
         if (isPlaying) pillTimer = setTimeout(() => { pill.hidden = true; }, 4000);
       }
     }
     function start() {
       if (isPlaying) return;
+      if (ytId) { ytPlay(); return; }
       const audioEl = $("#bg-audio");
       const customUrl = (cfg.music && cfg.music.customAudioUrl || "").trim();
       if (!audioEl || !customUrl) return;
@@ -566,12 +639,13 @@
       if (p && typeof p.catch === "function") p.catch(() => { isPlaying = false; updateUi(); });
     }
     function stop() {
+      if (ytId) { ytStop(); return; }
       isPlaying = false;
       updateUi();
       const audioEl = $("#bg-audio");
       if (audioEl) audioEl.pause();
     }
-    return { start, stop, toggle: () => (isPlaying ? stop() : start()) };
+    return { initYoutube, start, stop, toggle: () => (isPlaying ? stop() : start()) };
   })();
 
   function initCurtain() {
@@ -608,6 +682,9 @@
         initAutoScroll();
       }, 4600);
     }
+
+    // Tải sẵn trình phát để khách chạm là nghe được ngay
+    MusicPlayer.initYoutube();
 
     // Chạm dấu sáp hoặc bất kỳ đâu trên màn hình đều mở (trừ nút nhạc)
     document.addEventListener("click", openNow);

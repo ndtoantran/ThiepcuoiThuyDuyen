@@ -180,7 +180,11 @@ window.WEDDING_CONFIG = {
 
   // === 8. NHẠC NỀN ===
   music: {
-    trackTitle: "Nothing's Gonna Change My Love For You",
+    trackTitle: "Một Đời · 14 Casper",
+    // Phát bằng trình phát YouTube chính thức. Để youtubeId: "" thì dùng lại file nhạc customAudioUrl
+    youtubeId: "JgTZvDbaTtg",
+    youtubeStart: 205,  // giây bắt đầu (3:25)
+    youtubeEnd: 295,    // giây kết thúc rồi lặp lại (4:55)
     customAudioUrl: "Nothing-sGonna-Change-My-Love-for-You.m4a",
     autoPlayOnOpen: true,
     volume: 65

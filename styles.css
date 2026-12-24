@@ -834,6 +834,26 @@ html.is-closed .t29-hero-text > * { animation-play-state: paused; }
 .t29-footer span { width: 1px; height: 26px; background: rgba(255, 255, 255, 0.7); }
 
 /* ==================== NÚT NHẠC NỀN TRÒN TRẮNG VIỀN HỒNG ==================== */
+/* Khung video YouTube: YouTube yêu cầu tối thiểu 200x200 và phải hiện khi đang phát */
+.yt-box {
+  position: fixed;
+  left: 12px;
+  bottom: 18px;
+  z-index: 85;
+  width: 202px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+.yt-box[hidden] { display: none; }
+.yt-box.is-off { opacity: 0; pointer-events: none; visibility: hidden; }
+.yt-box iframe { display: block; width: 200px; height: 200px; border: 0; }
+.yt-bar { display: flex; align-items: center; justify-content: space-between; padding-left: 10px; color: var(--accent); font-size: 12px; font-weight: 600; }
+.yt-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yt-bar button { flex: none; width: 34px; height: 30px; border: 0; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+
 .t29-floating-music {
   position: fixed;
   right: 16px;

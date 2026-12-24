@@ -268,12 +268,19 @@
   </main>
 
   <!-- ==================== NÚT NHẠC NỀN TRÒN TRẮNG VIỀN HỒNG (CHUẨN TEMPLATE 29) ==================== -->
+  <div id="yt-box" class="yt-box" hidden>
+    <div class="yt-bar">
+      <span id="yt-label"></span>
+      <button type="button" id="yt-close" aria-label="Tắt nhạc và ẩn video">×</button>
+    </div>
+    <div id="yt-player"></div>
+  </div>
   <div class="t29-floating-music">
     <div id="music-now-playing" class="music-pill" hidden>
       <span>♪</span>
-      <span id="music-track-label">Nothing's Gonna Change My Love For You</span>
+      <span id="music-track-label"></span>
     </div>
-    <button type="button" id="music-toggle-btn" class="t29-music-btn" aria-label="Bật / tắt nhạc nền" title="Nothing's Gonna Change My Love For You">
+    <button type="button" id="music-toggle-btn" class="t29-music-btn" aria-label="Bật / tắt nhạc nền" title="Nhạc nền">
       <svg class="icon-music-on" viewBox="0 0 24 24" width="32" height="32"><path d="M9.2 4.6 20 2v13.4a3.5 3.1 0 1 1-2.2-2.9V7.2L11.4 8.8v9.4a3.5 3.1 0 1 1-2.2-2.9z" fill="currentColor"/></svg>
       <svg class="icon-music-off" viewBox="0 0 24 24" width="34" height="34"><path d="M9.2 4.6 20 2v13.4a3.5 3.1 0 1 1-2.2-2.9V7.2L11.4 8.8v9.4a3.5 3.1 0 1 1-2.2-2.9z" fill="currentColor"/><path d="M3 3 21 21" stroke="#fff" stroke-width="4"/><path d="M3 3 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
@@ -313,7 +320,7 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <audio id="bg-audio" src="Nothing-sGonna-Change-My-Love-for-You.m4a" loop preload="auto"></audio>
+  <audio id="bg-audio" loop preload="none"></audio>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
