@@ -81,20 +81,21 @@ window.WEDDING_CONFIG = {
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Th%C3%B4n+Nguy%E1%BB%87t+%C4%90%E1%BB%93ng,+X%C3%A3+T%C3%A2n+Minh,+Ninh+B%C3%ACnh"
   },
 
-  // === 5. ALBUM ẢNH CƯỚI (12 ẢNH CƯỚI) ===
+  // === 5. ALBUM ẢNH CƯỚI (13 ẢNH: 10 ẢNH DỌC TRƯỚC, 3 ẢNH NGANG SAU) ===
   gallery: [
-    { src: "hinhanh/2.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 01 / 12", landscape: true },
-    { src: "hinhanh/1.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 02 / 12" },
-    { src: "hinhanh/3.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 03 / 12" },
-    { src: "hinhanh/6.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 04 / 12" },
-    { src: "hinhanh/7.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 05 / 12" },
-    { src: "hinhanh/4.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 06 / 12", landscape: true },
-    { src: "hinhanh/8.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 07 / 12" },
-    { src: "hinhanh/9.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 08 / 12" },
-    { src: "hinhanh/10.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 09 / 12" },
-    { src: "hinhanh/11.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 10 / 12" },
-    { src: "hinhanh/5.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 11 / 12", landscape: true },
-    { src: "hinhanh/12.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 12 / 12" }
+    { src: "hinhanh/3.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 01 / 13" },
+    { src: "hinhanh/7.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 02 / 13" },
+    { src: "hinhanh/10.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 03 / 13" },
+    { src: "hinhanh/11.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 04 / 13" },
+    { src: "hinhanh/12.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 05 / 13" },
+    { src: "hinhanh/1.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 06 / 13" },
+    { src: "hinhanh/6.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 07 / 13" },
+    { src: "hinhanh/8.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 08 / 13" },
+    { src: "hinhanh/9.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 09 / 13" },
+    { src: "hinhanh/13.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 10 / 13" },
+    { src: "hinhanh/2.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 11 / 13", landscape: true },
+    { src: "hinhanh/4.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 12 / 13", landscape: true },
+    { src: "hinhanh/5.jpg", caption: "Thùy Duyên & Đình Toàn — Khoảnh khắc 13 / 13", landscape: true }
   ],
 
   // === 6. CÂU CHUYỆN TÌNH YÊU (5 CHƯƠNG: 2017 - 2027) ===

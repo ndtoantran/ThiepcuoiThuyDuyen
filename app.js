@@ -93,7 +93,7 @@
           <p class="family-address">${escapeHtml(data.address)}</p>
         </div>`
       )
-      .join("");
+      .join('<svg class="t29-calla" viewBox="0 0 40 80" aria-hidden="true"><use href="#calla-pair" /></svg>');
 
     $("#ceremony-time-line").textContent = `ĐƯỢC TỔ CHỨC VÀO LÚC ${cfg.ceremony.time} - ${cfg.ceremony.weekday.toUpperCase()}`;
     $("#ceremony-lunar").textContent = `(${cfg.ceremony.lunarText.toUpperCase()})`;
@@ -265,13 +265,13 @@
     render();
   }
 
-  /* ==================== 6. THE ALBUM OF LOVE (6 ẢNH ĐẦU + XEM THÊM) ==================== */
+  /* ==================== 6. THE ALBUM OF LOVE (6 ẢNH DỌC ĐẦU + XEM THÊM) ==================== */
   function initAlbumAndLightbox() {
     const images = cfg.gallery || [];
     if (!images.length) return;
     const grid = $("#album-grid");
     const toggleBtn = $("#album-toggle-btn");
-    const INITIAL_COUNT = 5;
+    const INITIAL_COUNT = 6;
     let expanded = false;
 
     function renderGrid() {
@@ -391,6 +391,13 @@
       if (!name) {
         feedback.textContent = "Vui lòng nhập tên của bạn nhé!";
         feedback.hidden = false;
+        return;
+      }
+
+      if (!status) {
+        feedback.textContent = "Bạn vui lòng chọn có tham dự hay không nhé!";
+        feedback.hidden = false;
+        statusSelect.focus();
         return;
       }
 
@@ -564,15 +571,12 @@
         screen.classList.add("is-opening");
         setTimeout(() => {
           screen.classList.add("is-hidden");
-          triggerVisibleReveals();
         }, 4600);
       }
     }
 
     // Tự động tách 2 cánh rèm đỏ đô + con dấu sáp bướm vàng ngay khi vào trang (4s-4.5s y hệt template29sdsd)
-    requestAnimationFrame(() => {
-      setTimeout(openNow, 250);
-    });
+    setTimeout(openNow, 250);
 
     // Chạm vào rèm cũng mở ngay và bật nhạc nền
     if (screen) {
@@ -596,17 +600,18 @@
     });
   }
 
+  /* Mỗi chữ / ảnh tự hiện khi cuộn tới (zoom, trượt trái / phải / lên / xuống) */
   function initScrollReveal() {
-    const els = $$(".reveal");
+    const els = $$("[data-anim]");
     if (!("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("is-visible")); return; }
     const obs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); obs.unobserve(entry.target); } });
-    }, { threshold: 0.08 });
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
     els.forEach((el) => obs.observe(el));
-  }
-
-  function triggerVisibleReveals() {
-    $$(".reveal").forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight * 0.95) el.classList.add("is-visible"); });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -620,6 +625,5 @@
     initGiftModal();
     initCurtain();
     initScrollReveal();
-    triggerVisibleReveals();
   });
 })();
