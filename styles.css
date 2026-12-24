@@ -172,8 +172,8 @@ button, input, select { font-family: inherit; color: inherit; }
   bottom: max(62px, 11svh);
   left: 0;
   transform: translateX(-50%);
-  width: clamp(92px, 15vh, 120px);
-  height: clamp(92px, 15vh, 120px);
+  width: clamp(100px, 17vh, 140px);
+  height: clamp(100px, 17vh, 140px);
   padding: 0;
   border: none;
   background: transparent;
