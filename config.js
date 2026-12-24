@@ -49,7 +49,7 @@ window.WEDDING_CONFIG = {
     openButtonText: "Mở thiệp cưới"
   },
 
-  // === 3. LỄ VU QUY (TẠI TƯ GIA HỌ NHÀ GÁI) ===
+  // === 3. LỄ VU QUY (TẠI TƯ GIA HỌ NHÀ TRAI) ===
   ceremony: {
     title: "Lễ Vu Quy",
     time: "11:00",
@@ -58,9 +58,9 @@ window.WEDDING_CONFIG = {
     month: "Tháng 02",
     year: "2027",
     lunarText: "Tức ngày 16 tháng 01 năm Đinh Mùi",
-    placeTitle: "Tại Tư Gia Họ Nhà Gái",
-    placeAddress: "Thôn Nguyệt Đồng, Xã Tân Minh, Tỉnh Ninh Bình",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Th%C3%B4n+Nguy%E1%BB%87t+%C4%90%E1%BB%93ng,+X%C3%A3+T%C3%A2n+Minh,+Ninh+B%C3%ACnh"
+    placeTitle: "Tại Tư Gia Họ Nhà Trai",
+    placeAddress: "Thôn Minh Lợi, Xã Tân Minh, Tỉnh Ninh Bình",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Th%C3%B4n+Minh+L%E1%BB%A3i,+X%C3%A3+T%C3%A2n+Minh,+Ninh+B%C3%ACnh"
   },
 
   // === 4. BỮA CƠM THÂN MẬT (TIỆC CƯỚI NHÀ GÁI) ===
