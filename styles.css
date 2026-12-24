@@ -139,7 +139,8 @@ button, input, select { font-family: inherit; color: inherit; }
 [data-anim].is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-anim] { opacity: 1; transform: none; transition: none; }
+  /* Máy tắt hiệu ứng chuyển động: chỉ hiện mờ dần, không trượt / phóng */
+  [data-anim][data-anim] { transform: none; transition: opacity 1.4s ease; }
   .album-item, .t29-music-btn.is-playing { animation: none !important; }
 }
 

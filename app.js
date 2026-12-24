@@ -571,6 +571,7 @@
         screen.classList.add("is-opening");
         setTimeout(() => {
           screen.classList.add("is-hidden");
+          initAutoScroll();
         }, 4600);
       }
     }
@@ -598,6 +599,52 @@
       document.removeEventListener("pointerdown", startOnFirstGesture);
       MusicPlayer.toggle();
     });
+  }
+
+  /* ==================== 10. THIỆP TỰ CHẠY (TỰ CUỘN XUỐNG) ==================== */
+  function initAutoScroll() {
+    const opt = cfg.autoScroll || {};
+    if (!opt.enabled) return;
+    const speed = Number(opt.speed) || 55;
+    const resumeMs = (Number(opt.resumeAfter) || 3.5) * 1000;
+    let pos = window.scrollY;
+    let last = 0;
+    let touching = false;
+    let pausedUntil = performance.now() + 600;
+    let done = false;
+
+    const pause = () => { pausedUntil = performance.now() + resumeMs; };
+    const stop = () => { done = true; };
+
+    window.addEventListener("wheel", pause, { passive: true });
+    window.addEventListener("keydown", pause);
+    window.addEventListener("pointerdown", pause, { passive: true });
+    window.addEventListener("touchstart", () => { touching = true; pause(); }, { passive: true });
+    ["touchend", "touchcancel"].forEach((ev) =>
+      window.addEventListener(ev, (e) => { touching = e.touches.length > 0; pause(); }, { passive: true }));
+    // Đang tạm dừng mà trang vẫn trôi theo đà vuốt thì chờ thêm
+    window.addEventListener("scroll", () => { if (performance.now() < pausedUntil) pause(); }, { passive: true });
+    // Khách bắt đầu điền form thì dừng hẳn
+    $("#combined-form").addEventListener("focusin", stop);
+
+    function step(now) {
+      if (done) return;
+      const dt = Math.min(now - last, 250);
+      last = now;
+      const popupOpen = !$("#lightbox").hidden || !$("#gift-modal").hidden;
+      if (popupOpen) pause();
+      if (touching || now < pausedUntil) {
+        pos = window.scrollY;
+      } else {
+        if (Math.abs(window.scrollY - pos) > 3) pos = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        pos = Math.min(pos + (speed * dt) / 1000, max);
+        window.scrollTo({ top: pos, behavior: "instant" });
+        if (pos >= max - 1) return;
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   }
 
   /* Mỗi chữ / ảnh tự hiện khi cuộn tới (zoom, trượt trái / phải / lên / xuống) */

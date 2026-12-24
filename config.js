@@ -171,6 +171,13 @@ window.WEDDING_CONFIG = {
     }
   ],
 
+  // === THIỆP TỰ CHẠY (TỰ CUỘN XUỐNG) ===
+  autoScroll: {
+    enabled: true,
+    speed: 55,        // điểm ảnh mỗi giây: nhỏ hơn = chậm hơn
+    resumeAfter: 3.5  // khách chạm / vuốt thì dừng, sau số giây này chạy tiếp
+  },
+
   // === 8. NHẠC NỀN ===
   music: {
     trackTitle: "Nothing's Gonna Change My Love For You",
