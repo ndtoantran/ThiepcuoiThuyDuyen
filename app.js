@@ -530,13 +530,19 @@
   /* ==================== 9. MUSIC & CURTAIN OPENING ==================== */
   const MusicPlayer = (() => {
     let isPlaying = false;
+    let pillTimer = null;
     function updateUi() {
       const btn = $("#music-toggle-btn");
       const pill = $("#music-now-playing");
       const label = $("#music-track-label");
       if (btn) btn.classList.toggle("is-playing", isPlaying);
       if (label && cfg.music && cfg.music.trackTitle) label.textContent = cfg.music.trackTitle;
-      if (pill) pill.hidden = !isPlaying;
+      // Tên bài hát chỉ hiện vài giây để không che chữ
+      clearTimeout(pillTimer);
+      if (pill) {
+        pill.hidden = !isPlaying;
+        if (isPlaying) pillTimer = setTimeout(() => { pill.hidden = true; }, 4000);
+      }
     }
     function start() {
       if (isPlaying) return;
@@ -562,41 +568,33 @@
 
   function initCurtain() {
     const screen = $("#curtain-screen");
+    const root = document.documentElement;
     let opened = false;
+
+    // Chờ khách chạm mới mở: khóa cuộn và luôn bắt đầu từ đầu thiệp
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo({ top: 0, behavior: "instant" });
+    root.classList.add("is-closed");
 
     function openNow() {
       if (opened) return;
       opened = true;
-      if (screen) {
-        screen.classList.add("is-opening");
-        setTimeout(() => {
-          screen.classList.add("is-hidden");
-          initAutoScroll();
-        }, 4600);
-      }
-    }
-
-    // Tự động tách 2 cánh rèm hồng tím + con dấu sáp chữ T D ngay khi vào trang (4s-4.5s y hệt template29sdsd)
-    setTimeout(openNow, 250);
-
-    // Chạm vào rèm cũng mở ngay và bật nhạc nền
-    if (screen) {
-      screen.addEventListener("click", () => {
-        openNow();
-        if (cfg.music && cfg.music.autoPlayOnOpen) MusicPlayer.start();
-      });
-    }
-
-    // Tự bật nhạc nền ở lần chạm/nhấn đầu tiên trên trang nếu trình duyệt chặn autoplay
-    const startOnFirstGesture = () => {
+      document.removeEventListener("click", openNow);
+      root.classList.remove("is-closed");
+      screen.classList.add("is-opening");
       if (cfg.music && cfg.music.autoPlayOnOpen) MusicPlayer.start();
-      document.removeEventListener("pointerdown", startOnFirstGesture);
-    };
-    document.addEventListener("pointerdown", startOnFirstGesture, { passive: true });
+      initScrollReveal();
+      setTimeout(() => {
+        screen.classList.add("is-hidden");
+        initAutoScroll();
+      }, 4600);
+    }
+
+    // Chạm dấu sáp hoặc bất kỳ đâu trên màn hình đều mở (trừ nút nhạc)
+    document.addEventListener("click", openNow);
 
     $("#music-toggle-btn").addEventListener("click", (e) => {
       e.stopPropagation();
-      document.removeEventListener("pointerdown", startOnFirstGesture);
       MusicPlayer.toggle();
     });
   }
@@ -671,6 +669,5 @@
     initCombinedRsvpAndWishes();
     initGiftModal();
     initCurtain();
-    initScrollReveal();
   });
 })();

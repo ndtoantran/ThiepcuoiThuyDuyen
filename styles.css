@@ -12,7 +12,8 @@
   --blush: #f3dfe0;                        /* hồng phấn */
   --beige: #faf2e8;                        /* be */
   --lilac: #ebdfef;                        /* tím nhạt */
-  --band: rgba(110, 66, 106, 0.62);
+  --band: rgba(142, 78, 92, 0.6);
+  --rose-soft: #a65c70;                    /* hồng đất: phần cuối thiệp */
   --glass-bg: rgba(255, 255, 255, 0.56);
   --white: #ffffff;
 
@@ -40,7 +41,7 @@ body {
 img { display: block; max-width: 100%; }
 button, input, select { font-family: inherit; color: inherit; }
 
-/* ==================== 2 CÁNH RÈM MỞ TỰ ĐỘNG 4s-4.5s + DẤU SÁP CHỮ T D (Y HỆT TEMPLATE 29) ==================== */
+/* ==================== 2 CÁNH RÈM CHẠM ĐỂ MỞ 4s-4.5s + DẤU SÁP CHỮ T D (Y HỆT TEMPLATE 29) ==================== */
 .t29-curtain {
   position: absolute;
   inset: 0;
@@ -95,6 +96,36 @@ button, input, select { font-family: inherit; color: inherit; }
   transform: translateX(132%);
 }
 
+.t29-curtain-seal {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.t29-curtain-seal:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 50%; }
+.t29-curtain-seal img { animation: t29SealPulse 1.6s ease-in-out infinite alternate; }
+.t29-curtain.is-opening .t29-curtain-seal img { animation: none; }
+@keyframes t29SealPulse { from { transform: scale(1); } to { transform: scale(1.07); } }
+
+.t29-curtain-hint {
+  position: absolute;
+  top: calc(56% + 82px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--ink);
+  font-size: 15px;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.t29-curtain.is-opening .t29-curtain-hint { opacity: 0; }
+
+/* Thiệp chưa mở: khóa cuộn, chữ bìa chờ đến khi khách chạm */
+html.is-closed { overflow: hidden; }
+html.is-closed .t29-curtain { cursor: pointer; }
+html.is-closed .t29-hero-text > * { animation-play-state: paused; }
+
 /* Hiệu ứng chữ Hero hiện ra đồng thời với rèm mở (fadeInDown / zoomIn / fadeInUp 3s chuẩn template29sdsd) */
 @keyframes t29FadeInDown {
   0% { opacity: 0; transform: translate3d(0, -34px, 0); }
@@ -125,7 +156,7 @@ button, input, select { font-family: inherit; color: inherit; }
 .t29-canvas {
   width: 100%;
   max-width: 420px;
-  background: linear-gradient(180deg, var(--blush) 0, var(--blush) 680px, var(--beige) 1400px, var(--lilac) 42%, var(--beige) 62%, var(--blush) 84%, var(--lilac) 100%);
+  background: linear-gradient(180deg, var(--blush) 0, var(--blush) 680px, var(--beige) 1400px, var(--lilac) 42%, var(--beige) 62%, var(--blush) 84%, var(--beige) 100%);
   color: var(--ink);
   overflow-x: clip;
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
@@ -145,7 +176,7 @@ button, input, select { font-family: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   /* Máy tắt hiệu ứng chuyển động: chỉ hiện mờ dần, không trượt / phóng */
   [data-anim][data-anim] { transform: none; transition: opacity 1.4s ease; }
-  .album-item, .t29-music-btn.is-playing { animation: none !important; }
+  .album-item, .t29-curtain-seal img, .t29-music-btn.is-playing { animation: none !important; }
 }
 
 /* ==================== SECTION 1: HERO FULL-BLEED (420 x 631px) ==================== */
@@ -542,7 +573,7 @@ button, input, select { font-family: inherit; color: inherit; }
 }
 
 /* ==================== SECTION 7: FORM PILL + 2 NÚT TRẮNG CHUẨN TEMPLATE 29 ==================== */
-.t29-sec-rsvp { padding: 36px 33px 40px; }
+.t29-sec-rsvp { padding: 36px 33px 40px; --line: #cf9fa9; --accent: #9a5a6c; }
 
 .t29-rsvp-prompt {
   text-wrap: balance;
@@ -607,7 +638,8 @@ button, input, select { font-family: inherit; color: inherit; }
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-#open-gift-btn { background: var(--rose); }
+#combined-submit-btn { background: var(--rose-soft); }
+#open-gift-btn { background: #fffaf4; color: var(--rose-soft); box-shadow: inset 0 0 0 1px var(--rose-soft); }
 
 .t29-white-pill-btn:hover { opacity: 0.94; transform: translateY(-1px); }
 .t29-white-pill-btn:disabled { opacity: 0.65; cursor: not-allowed; }
@@ -703,7 +735,7 @@ button, input, select { font-family: inherit; color: inherit; }
 
 /* ==================== SECTION 9: FOOTER BAR ==================== */
 .t29-footer {
-  background: var(--accent);
+  background: var(--rose-soft);
   color: #ffffff;
   display: flex;
   align-items: center;

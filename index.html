@@ -65,14 +65,15 @@
           <p class="t29-hero-welcome anim-fade-up">WELCOME TO OUR WEDDING</p>
         </div>
 
-        <!-- 2 cánh rèm hồng tím + con dấu sáp chữ T D gắn mép cánh phải (tự mở mượt 4s-4.5s) -->
-        <div id="curtain-screen" class="t29-curtain" aria-hidden="true">
+        <!-- 2 cánh rèm hồng tím + con dấu sáp chữ T D gắn mép cánh phải (khách chạm mới mở, 4s-4.5s) -->
+        <div id="curtain-screen" class="t29-curtain">
           <div class="t29-curtain-left"></div>
           <div class="t29-curtain-right">
-            <div class="t29-curtain-seal">
+            <button type="button" class="t29-curtain-seal" id="open-invite-btn" aria-label="Chạm để mở thiệp">
               <img src="hinhanh/dau-sap-td.webp" alt="" width="124" height="124" fetchpriority="high" />
-            </div>
+            </button>
           </div>
+          <p class="t29-curtain-hint" aria-hidden="true">Chạm để mở thiệp</p>
         </div>
       </header>
 
