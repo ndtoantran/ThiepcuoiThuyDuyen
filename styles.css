@@ -1,16 +1,20 @@
 /* ==========================================================================
-   THIỆP CƯỚI NHÀ GÁI (LỄ VU QUY) — BỐ CỤC 1:1 MẪU TEMPLATE 29 (TONE HỒNG)
+   THIỆP CƯỚI NHÀ GÁI (LỄ VU QUY) — BỐ CỤC 1:1 MẪU TEMPLATE 29 (TONE HỒNG + TÍM + BE)
    Cô dâu: Ngô Thùy Duyên & Chú rể: Trần Đình Toàn — 21.02.2027
    ========================================================================== */
 
 :root {
-  --rose-bg: #840b1e;
-  --rose-deep: #640715;
-  --rose-band: rgba(132, 11, 30, 0.5);
-  --glass-bg: rgba(255, 255, 255, 0.1);
+  /* Tông hồng + tím + be */
+  --accent: #86527f;                       /* tím mận: nút, viền, icon */
+  --ink: #5a3759;                          /* tím đậm: chữ chính */
+  --rose: #a3527a;                         /* hồng đậm: chữ viết tay, nút phụ */
+  --line: #b98aa6;                         /* nét kẻ mảnh */
+  --blush: #f3dfe0;                        /* hồng phấn */
+  --beige: #faf2e8;                        /* be */
+  --lilac: #ebdfef;                        /* tím nhạt */
+  --band: rgba(110, 66, 106, 0.62);
+  --glass-bg: rgba(255, 255, 255, 0.56);
   --white: #ffffff;
-  --white-soft: rgba(255, 255, 255, 0.88);
-  --white-line: rgba(255, 255, 255, 0.9);
 
   --font-serif: "Lora", "Tinos", Georgia, serif;
   --font-script: "Pinyon Script", "Great Vibes", cursive;
@@ -26,8 +30,8 @@ html {
 
 body {
   font-family: var(--font-serif);
-  background: #ffffff;
-  color: var(--white);
+  background: #fffdfa;
+  color: var(--ink);
   min-height: 100vh;
   overflow-x: clip;
   line-height: 1.5;
@@ -36,7 +40,7 @@ body {
 img { display: block; max-width: 100%; }
 button, input, select { font-family: inherit; color: inherit; }
 
-/* ==================== 2 CÁNH RÈM MỞ TỰ ĐỘNG 4s-4.5s + DẤU SÁP BƯỚM VÀNG (Y HỆT TEMPLATE 29) ==================== */
+/* ==================== 2 CÁNH RÈM MỞ TỰ ĐỘNG 4s-4.5s + DẤU SÁP CHỮ T D (Y HỆT TEMPLATE 29) ==================== */
 .t29-curtain {
   position: absolute;
   inset: 0;
@@ -56,7 +60,7 @@ button, input, select { font-family: inherit; color: inherit; }
   top: 0;
   bottom: 0;
   width: 50.5%;
-  background: var(--rose-bg);
+  background: linear-gradient(180deg, #b795bd 0%, #d3a5bb 48%, #e9c6cd 80%, var(--blush) 100%);
 }
 
 .t29-curtain-left {
@@ -69,18 +73,18 @@ button, input, select { font-family: inherit; color: inherit; }
   transition: transform 4.5s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* Con dấu sáp bướm vàng 104x104px gắn ở top 56% mép trái cánh phải, trượt mượt sang phải theo rèm */
+/* Con dấu sáp chữ T D 124x124px gắn ở top 56% mép trái cánh phải, trượt mượt sang phải theo rèm */
 .t29-curtain-seal {
   position: absolute;
   top: 56%;
   left: 0;
   transform: translate(-50%, -50%);
-  width: 104px;
-  height: 104px;
+  width: 124px;
+  height: 124px;
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 8px 18px rgba(30, 0, 6, 0.52));
+  filter: drop-shadow(0 8px 18px rgba(74, 34, 66, 0.42));
 }
 
 .t29-curtain.is-opening .t29-curtain-left {
@@ -115,14 +119,14 @@ button, input, select { font-family: inherit; color: inherit; }
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  background: #ffffff;
+  background: #fffdfa;
 }
 
 .t29-canvas {
   width: 100%;
   max-width: 420px;
-  background: var(--rose-bg);
-  color: var(--white);
+  background: linear-gradient(180deg, var(--blush) 0, var(--blush) 680px, var(--beige) 1400px, var(--lilac) 42%, var(--beige) 62%, var(--blush) 84%, var(--lilac) 100%);
+  color: var(--ink);
   overflow-x: clip;
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
 }
@@ -173,12 +177,14 @@ button, input, select { font-family: inherit; color: inherit; }
   right: 0;
   bottom: 0;
   height: 240px;
-  background: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.48) 100%);
+  background: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(66, 34, 62, 0.62) 100%);
   z-index: 1;
 }
 
 .t29-hero-text {
   position: relative;
+  color: #ffffff;
+  text-shadow: 0 1px 10px rgba(60, 30, 55, 0.35);
   z-index: 2;
   padding: 0 16px 26px;
 }
@@ -207,7 +213,7 @@ button, input, select { font-family: inherit; color: inherit; }
 .t29-sec {
   padding: 40px 16px 30px;
   text-align: center;
-  background: var(--rose-bg);
+  background: transparent;
 }
 
 /* ==================== SECTION 2: SAVE THE DATE ==================== */
@@ -220,6 +226,7 @@ button, input, select { font-family: inherit; color: inherit; }
 
 .t29-script-sub {
   font-family: var(--font-script);
+  color: var(--rose);
   font-size: 32px;
   line-height: 1.25;
 }
@@ -273,6 +280,7 @@ button, input, select { font-family: inherit; color: inherit; }
 
 .t29-floral-divider {
   position: relative;
+  color: var(--accent);
   z-index: 2;
   width: calc(100% + 32px);
   margin: -14px -16px -30px;
@@ -295,6 +303,7 @@ button, input, select { font-family: inherit; color: inherit; }
 
 .t29-guest-script {
   font-family: var(--font-script);
+  color: var(--rose);
   font-size: 26px;
   line-height: 1.2;
   margin-top: 8px;
@@ -302,12 +311,13 @@ button, input, select { font-family: inherit; color: inherit; }
 
 .t29-dotted-line {
   width: 236px;
-  border-bottom: 1px dotted #ffffff;
+  border-bottom: 1px dotted var(--accent);
   margin: 0 auto 12px;
 }
 
 .t29-couple-large {
   font-family: var(--font-script);
+  color: var(--rose);
   font-size: min(34px, 8.4vw);
   font-weight: 400;
   line-height: 1.35;
@@ -362,6 +372,7 @@ button, input, select { font-family: inherit; color: inherit; }
 .t29-glass-card {
   width: 100%;
   background: var(--glass-bg);
+  box-shadow: 0 10px 30px rgba(134, 82, 127, 0.1);
   border-radius: 20px;
   padding: 26px 18px 24px;
   display: flex;
@@ -386,8 +397,8 @@ button, input, select { font-family: inherit; color: inherit; }
   font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
-  border-top: 1px solid #ffffff;
-  border-bottom: 1px solid #ffffff;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   padding: 4px 0;
   margin: 16px 0 8px;
 }
@@ -398,11 +409,13 @@ button, input, select { font-family: inherit; color: inherit; }
 }
 
 .t29-pin-icon {
+  color: var(--rose);
   margin: 18px 0 14px;
 }
 
 .t29-venue-script {
   font-family: var(--font-script);
+  color: var(--rose);
   font-size: 30px;
   line-height: 1.3;
   margin-bottom: 8px;
@@ -430,9 +443,9 @@ button, input, select { font-family: inherit; color: inherit; }
   height: 32px;
   padding: 0 18px;
   border-radius: 50px;
-  border: 1px solid #ffffff;
+  border: 1px solid var(--accent);
   background: transparent;
-  color: #ffffff;
+  color: var(--accent);
   font-size: 13.5px;
   text-transform: uppercase;
   text-decoration: none;
@@ -441,14 +454,15 @@ button, input, select { font-family: inherit; color: inherit; }
 }
 
 .t29-outline-pill:hover {
-  background: #ffffff;
-  color: var(--rose-bg);
+  background: var(--accent);
+  color: #ffffff;
 }
 
 /* ==================== SECTION 5: CÂU CHUYỆN TÌNH YÊU ==================== */
 
 .t29-script-heading {
   font-family: var(--font-script);
+  color: var(--rose);
   font-size: 38px;
   font-weight: 400;
   line-height: 1.25;
@@ -475,7 +489,7 @@ button, input, select { font-family: inherit; color: inherit; }
   letter-spacing: 0.12em;
   padding: 2px 10px;
   border-radius: 999px;
-  border: 0.8px solid rgba(255, 255, 255, 0.65);
+  border: 0.8px solid var(--line);
   margin-bottom: 6px;
 }
 
@@ -549,15 +563,15 @@ button, input, select { font-family: inherit; color: inherit; }
   height: 38px;
   padding: 0 16px;
   border-radius: 50px;
-  border: 1px solid #ffffff;
-  background: transparent;
-  color: #ffffff;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--ink);
   font-size: 16px;
   outline: none;
 }
 
-.t29-pill-input::placeholder { color: #ffffff; opacity: 1; }
-.t29-pill-input:focus-visible { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45); }
+.t29-pill-input::placeholder { color: var(--accent); opacity: 1; }
+.t29-pill-input:focus-visible { box-shadow: 0 0 0 2px rgba(134, 82, 127, 0.4); }
 
 .t29-select-wrap { position: relative; }
 .t29-select-wrap::after {
@@ -567,16 +581,16 @@ button, input, select { font-family: inherit; color: inherit; }
   top: 12px;
   width: 8px;
   height: 8px;
-  border-right: 2px solid #ffffff;
-  border-bottom: 2px solid #ffffff;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
   transform: rotate(45deg);
   pointer-events: none;
 }
 .t29-select { appearance: none; -webkit-appearance: none; padding-right: 40px; }
 
 .t29-select option {
-  background: var(--rose-bg);
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--ink);
 }
 
 .t29-white-pill-btn {
@@ -584,14 +598,16 @@ button, input, select { font-family: inherit; color: inherit; }
   height: 38px;
   border-radius: 50px;
   border: none;
-  background: #ffffff;
-  color: var(--rose-bg);
+  background: var(--accent);
+  color: #ffffff;
   font-size: 15px;
   font-weight: 400;
   text-transform: uppercase;
   cursor: pointer;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
+
+#open-gift-btn { background: var(--rose); }
 
 .t29-white-pill-btn:hover { opacity: 0.94; transform: translateY(-1px); }
 .t29-white-pill-btn:disabled { opacity: 0.65; cursor: not-allowed; }
@@ -628,7 +644,7 @@ button, input, select { font-family: inherit; color: inherit; }
 }
 
 .wish-card {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(239, 215, 222, 0.55);
   border-radius: 10px;
   padding: 10px 12px;
 }
@@ -661,9 +677,10 @@ button, input, select { font-family: inherit; color: inherit; }
 
 .t29-thankyou-band {
   position: relative;
+  color: #ffffff;
   z-index: 1;
   width: 100%;
-  background: var(--rose-band);
+  background: var(--band);
   padding: 20px 22px 24px;
   margin-top: 180px;
   text-align: center;
@@ -686,7 +703,8 @@ button, input, select { font-family: inherit; color: inherit; }
 
 /* ==================== SECTION 9: FOOTER BAR ==================== */
 .t29-footer {
-  background: var(--rose-bg);
+  background: var(--accent);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -718,8 +736,8 @@ button, input, select { font-family: inherit; color: inherit; }
   align-items: center;
   gap: 6px;
   background: #ffffff;
-  color: var(--rose-bg);
-  border: 1px solid var(--rose-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent);
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 12px;
@@ -737,8 +755,8 @@ button, input, select { font-family: inherit; color: inherit; }
   height: 56px;
   border-radius: 50%;
   background: #ffffff;
-  color: var(--rose-bg);
-  border: 1.6px solid var(--rose-bg);
+  color: var(--accent);
+  border: 1.6px solid var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -754,25 +772,25 @@ button, input, select { font-family: inherit; color: inherit; }
 @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 /* ==================== MODAL QR & LIGHTBOX & TOAST ==================== */
-.modal-backdrop { position: fixed; inset: 0; z-index: 140; background: rgba(30, 8, 16, 0.62); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 140; background: rgba(58, 32, 56, 0.62); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; padding: 18px; }
 .modal-backdrop[hidden] { display: none; }
-.modal-card { position: relative; width: 100%; max-width: 390px; background: #ffffff; color: #3a2228; border-radius: 20px; padding: 26px 20px 22px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); }
-.modal-close { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: none; background: #f8e5e8; color: var(--rose-bg); font-size: 1.4rem; cursor: pointer; }
-.modal-title { font-size: 18px; color: var(--rose-bg); margin-bottom: 4px; }
-.modal-subtitle { font-size: 13px; color: #6e4e53; margin-bottom: 14px; }
-.gift-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f8e5e8; padding: 4px; border-radius: 12px; margin-bottom: 14px; }
-.gift-tab { border: none; background: transparent; padding: 8px; border-radius: 9px; font-size: 13px; font-weight: 700; color: #6e4e53; cursor: pointer; }
-.gift-tab.active { background: var(--rose-bg); color: #ffffff; }
-.gift-account-card { border: 1px solid #ecc6cc; border-radius: 14px; padding: 14px; background: #fcf4f5; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.gift-qr-wrap { width: 196px; height: 196px; border-radius: 10px; overflow: hidden; background: #ffffff; padding: 6px; border: 1px solid #ecc6cc; }
+.modal-card { position: relative; width: 100%; max-width: 390px; background: #ffffff; color: #4a2d49; border-radius: 20px; padding: 26px 20px 22px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); }
+.modal-close { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: none; background: #f5e6ec; color: var(--accent); font-size: 1.4rem; cursor: pointer; }
+.modal-title { font-size: 18px; color: var(--accent); margin-bottom: 4px; }
+.modal-subtitle { font-size: 13px; color: #75566f; margin-bottom: 14px; }
+.gift-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f5e6ec; padding: 4px; border-radius: 12px; margin-bottom: 14px; }
+.gift-tab { border: none; background: transparent; padding: 8px; border-radius: 9px; font-size: 13px; font-weight: 700; color: #75566f; cursor: pointer; }
+.gift-tab.active { background: var(--accent); color: #ffffff; }
+.gift-account-card { border: 1px solid #e3c6d6; border-radius: 14px; padding: 14px; background: #fdf7f3; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.gift-qr-wrap { width: 196px; height: 196px; border-radius: 10px; overflow: hidden; background: #ffffff; padding: 6px; border: 1px solid #e3c6d6; }
 .gift-qr-wrap img { width: 100%; height: 100%; object-fit: contain; }
-.gift-bank-name { font-size: 14px; font-weight: 700; color: var(--rose-bg); }
-.gift-owner { font-size: 15px; font-weight: 700; color: #3a2228; }
-.gift-acc-row { display: inline-flex; align-items: center; gap: 8px; background: #ffffff; border: 1px dashed var(--rose-bg); padding: 6px 12px; border-radius: 10px; }
-.gift-acc-num { font-weight: 700; color: var(--rose-deep); }
-.copy-btn { border: none; background: var(--rose-bg); color: #ffffff; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.gift-bank-name { font-size: 14px; font-weight: 700; color: var(--accent); }
+.gift-owner { font-size: 15px; font-weight: 700; color: #4a2d49; }
+.gift-acc-row { display: inline-flex; align-items: center; gap: 8px; background: #ffffff; border: 1px dashed var(--accent); padding: 6px 12px; border-radius: 10px; }
+.gift-acc-num { font-weight: 700; color: var(--ink); }
+.copy-btn { border: none; background: var(--accent); color: #ffffff; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-.lightbox { position: fixed; inset: 0; z-index: 160; background: rgba(24, 6, 12, 0.92); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 48px 16px 24px; }
+.lightbox { position: fixed; inset: 0; z-index: 160; background: rgba(40, 22, 40, 0.92); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 48px 16px 24px; }
 .lightbox[hidden] { display: none; }
 .lightbox-close { position: absolute; top: 14px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.12); color: #ffffff; font-size: 1.6rem; cursor: pointer; }
 .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.14); color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -780,7 +798,7 @@ button, input, select { font-family: inherit; color: inherit; }
 .lightbox-next { right: 12px; }
 .lightbox-figure { display: flex; flex-direction: column; align-items: center; max-width: min(92vw, 720px); }
 .lightbox-figure img { max-height: 76vh; max-width: 100%; border-radius: 12px; object-fit: contain; }
-.lightbox-figure figcaption { margin-top: 10px; color: #ffdce6; font-size: 14px; text-align: center; }
+.lightbox-figure figcaption { margin-top: 10px; color: #f6e3ee; font-size: 14px; text-align: center; }
 
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 200; background: #2d0d18; color: #ffffff; padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 200; background: #4a2d49; color: #ffffff; padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3); }
 .toast[hidden] { display: none; }

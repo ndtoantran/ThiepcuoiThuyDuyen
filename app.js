@@ -1,5 +1,5 @@
 /**
- * THIỆP CƯỚI NHÀ GÁI (LỄ VU QUY) — BỐ CỤC 1:1 MẪU TEMPLATE 29 (TONE HỒNG)
+ * THIỆP CƯỚI NHÀ GÁI (LỄ VU QUY) — BỐ CỤC 1:1 MẪU TEMPLATE 29 (TONE HỒNG + TÍM + BE)
  * Cô dâu: Ngô Thùy Duyên & Chú rể: Trần Đình Toàn — 21.02.2027
  */
 
@@ -462,7 +462,7 @@
 
   /* ==================== 8. GIFT MODAL (CÔ DÂU MẶC ĐỊNH) ==================== */
   function buildOfflineQrSvg(label) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><rect x="20" y="20" width="54" height="54" rx="6" fill="none" stroke="#840b1e" stroke-width="8"/><rect x="126" y="20" width="54" height="54" rx="6" fill="none" stroke="#840b1e" stroke-width="8"/><rect x="20" y="126" width="54" height="54" rx="6" fill="none" stroke="#840b1e" stroke-width="8"/><text x="100" y="108" text-anchor="middle" font-size="22" font-family="serif" fill="#640715">${label}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><rect x="20" y="20" width="54" height="54" rx="6" fill="none" stroke="#86527f" stroke-width="8"/><rect x="126" y="20" width="54" height="54" rx="6" fill="none" stroke="#86527f" stroke-width="8"/><rect x="20" y="126" width="54" height="54" rx="6" fill="none" stroke="#86527f" stroke-width="8"/><text x="100" y="108" text-anchor="middle" font-size="22" font-family="serif" fill="#5a3759">${label}</text></svg>`;
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
 
@@ -576,7 +576,7 @@
       }
     }
 
-    // Tự động tách 2 cánh rèm đỏ đô + con dấu sáp bướm vàng ngay khi vào trang (4s-4.5s y hệt template29sdsd)
+    // Tự động tách 2 cánh rèm hồng tím + con dấu sáp chữ T D ngay khi vào trang (4s-4.5s y hệt template29sdsd)
     setTimeout(openNow, 250);
 
     // Chạm vào rèm cũng mở ngay và bật nhạc nền
