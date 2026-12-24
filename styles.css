@@ -60,7 +60,7 @@ button, input, select { font-family: inherit; color: inherit; }
   top: 0;
   bottom: 0;
   width: 50.5%;
-  background: linear-gradient(180deg, #b795bd 0%, #d3a5bb 48%, #e9c6cd 80%, var(--blush) 100%);
+  background: linear-gradient(180deg, #dba9b5 0%, #e5bcc3 45%, #eed0d2 78%, var(--blush) 100%);
 }
 
 .t29-curtain-left {
@@ -84,7 +84,7 @@ button, input, select { font-family: inherit; color: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 8px 18px rgba(74, 34, 66, 0.42));
+  filter: drop-shadow(0 8px 18px rgba(92, 52, 50, 0.4));
 }
 
 .t29-curtain.is-opening .t29-curtain-left {
@@ -177,7 +177,7 @@ button, input, select { font-family: inherit; color: inherit; }
   right: 0;
   bottom: 0;
   height: 240px;
-  background: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(66, 34, 62, 0.62) 100%);
+  background: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(74, 40, 46, 0.58) 100%);
   z-index: 1;
 }
 
