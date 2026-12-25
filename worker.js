@@ -1,5 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 
+const cleanText = (text, max) => String(text ?? "").normalize("NFC").replace(/\s+/g, " ").trim().slice(0, max).trim();
+
 /** "Anh Toàn và người thương" -> "anh-toan-va-nguoi-thuong" */
 function slugify(text) {
   return text
@@ -53,28 +55,115 @@ export class WeddingStore extends DurableObject {
           name TEXT NOT NULL UNIQUE,
           created_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS guests (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL,
+          zone TEXT NOT NULL DEFAULT '',
+          slug TEXT NOT NULL DEFAULT '',
+          sent INTEGER NOT NULL DEFAULT 0,
+          note TEXT NOT NULL DEFAULT '',
+          origin TEXT NOT NULL DEFAULT ''
+        );
+        CREATE TABLE IF NOT EXISTS guest_links (
+          slug TEXT PRIMARY KEY,
+          guest_id INTEGER NOT NULL
+        );
       `);
     });
   }
 
-  /** Tạo link mời gọn. Cùng một tên thì trả lại link cũ; khác tên mà trùng link (Toàn / Toán) thì thêm số ở cuối. */
-  createInvite(name) {
-    const cleanName = String(name || "").normalize("NFC").replace(/\s+/g, " ").trim().slice(0, 80);
-    if (!cleanName) return { ok: false, error: "Vui lòng nhập tên khách mời." };
-    const sql = this.ctx.storage.sql;
-    const existing = [...sql.exec("SELECT slug FROM invites WHERE name = ?", cleanName)][0];
-    if (existing) return { ok: true, name: cleanName, slug: existing.slug };
+  /*
+   * Danh sách khách mời ở trang /admin.
+   * guest_links giữ mọi link từng tạo cho một khách, nên đổi tên rồi tạo link mới thì link cũ vẫn mở đúng tên hiện tại.
+   * Bảng invites chứa link tạo từ bản trước khi có danh sách, chỉ còn để đọc.
+   */
+  listGuests() {
+    return [...this.ctx.storage.sql.exec("SELECT id, name, zone, slug, sent, note FROM guests ORDER BY id")];
+  }
 
-    const base = slugify(cleanName) || "khach";
-    let slug = base;
-    for (let n = 2; [...sql.exec("SELECT 1 AS ok FROM invites WHERE slug = ?", slug)].length; n++) slug = `${base}-${n}`;
-    sql.exec("INSERT INTO invites (slug, name, created_at) VALUES (?, ?, ?)", slug, cleanName, new Date().toISOString());
-    return { ok: true, name: cleanName, slug };
+  getGuest(id) {
+    return [...this.ctx.storage.sql.exec("SELECT id, name, zone, slug, sent, note FROM guests WHERE id = ?", Number(id) || 0)][0];
+  }
+
+  addGuest(name, zone, note = "", origin = "") {
+    const cleanName = cleanText(name, 80);
+    if (!cleanName) return { ok: false, error: "Vui lòng nhập tên khách mời." };
+    const row = [...this.ctx.storage.sql.exec(
+      "INSERT INTO guests (name, zone, note, origin) VALUES (?, ?, ?, ?) RETURNING id",
+      cleanName,
+      cleanText(zone, 40),
+      cleanText(note, 200),
+      origin
+    )][0];
+    return { ok: true, guest: this.getGuest(row.id) };
+  }
+
+  /** Nhập từ Excel. origin ghi lại dòng gốc trong file, nên nhập lại cùng file không thêm trùng dù tên đã được sửa. */
+  importGuests(list) {
+    const known = new Set([...this.ctx.storage.sql.exec("SELECT origin FROM guests")].map((r) => r.origin));
+    const seen = {};
+    let added = 0;
+    for (const item of list.slice(0, 2000)) {
+      const key = `${cleanText(item?.name, 80)}|${cleanText(item?.zone, 40)}`;
+      seen[key] = (seen[key] || 0) + 1;
+      const origin = `${key}|${seen[key]}`;
+      if (!known.has(origin) && this.addGuest(item?.name, item?.zone, "", origin).ok) added++;
+    }
+    return { ok: true, added, guests: this.listGuests() };
+  }
+
+  updateGuest(id, changes) {
+    const guest = this.getGuest(id);
+    if (!guest) return { ok: false, error: "Khách này không còn trong danh sách." };
+    const sql = this.ctx.storage.sql;
+    if (changes.name !== undefined) {
+      const name = cleanText(changes.name, 80);
+      if (!name) return { ok: false, error: "Tên khách không được để trống." };
+      // Chưa gửi thiệp mà đổi tên thì tạo lại link cho khớp tên; đã gửi rồi thì giữ nguyên link
+      const slug = name !== guest.name && !guest.sent ? "" : guest.slug;
+      sql.exec("UPDATE guests SET name = ?, slug = ? WHERE id = ?", name, slug, guest.id);
+    }
+    if (changes.zone !== undefined) sql.exec("UPDATE guests SET zone = ? WHERE id = ?", cleanText(changes.zone, 40), guest.id);
+    if (changes.note !== undefined) sql.exec("UPDATE guests SET note = ? WHERE id = ?", cleanText(changes.note, 200), guest.id);
+    if (changes.sent !== undefined) sql.exec("UPDATE guests SET sent = ? WHERE id = ?", changes.sent ? 1 : 0, guest.id);
+    if (changes.createLink) this.createGuestLink(guest.id);
+    return { ok: true, guest: this.getGuest(guest.id) };
+  }
+
+  /** Hai khách trùng link (Trang / Trang, Toàn / Toán) thì khách sau có thêm số ở cuối. */
+  createGuestLink(id) {
+    const guest = this.getGuest(id);
+    if (guest.slug) return;
+    const sql = this.ctx.storage.sql;
+    const base = slugify(guest.name) || "khach";
+    for (let n = 1; ; n++) {
+      const slug = n === 1 ? base : `${base}-${n}`;
+      const owner = [...sql.exec("SELECT guest_id FROM guest_links WHERE slug = ?", slug)][0];
+      if (owner ? owner.guest_id !== guest.id : this.getOldInviteName(slug)) continue;
+      if (!owner) sql.exec("INSERT INTO guest_links (slug, guest_id) VALUES (?, ?)", slug, guest.id);
+      sql.exec("UPDATE guests SET slug = ? WHERE id = ?", slug, guest.id);
+      return;
+    }
+  }
+
+  deleteGuest(id) {
+    const numId = Number(id) || 0;
+    this.ctx.storage.sql.exec("DELETE FROM guest_links WHERE guest_id = ?", numId);
+    this.ctx.storage.sql.exec("DELETE FROM guests WHERE id = ?", numId);
+    return { ok: true };
+  }
+
+  getOldInviteName(slug) {
+    const row = [...this.ctx.storage.sql.exec("SELECT name FROM invites WHERE slug = ?", slug)][0];
+    return row ? row.name : "";
   }
 
   getInviteName(slug) {
-    const row = [...this.ctx.storage.sql.exec("SELECT name FROM invites WHERE slug = ?", slug)][0];
-    return row ? row.name : "";
+    const row = [...this.ctx.storage.sql.exec(
+      "SELECT g.name FROM guest_links l JOIN guests g ON g.id = l.guest_id WHERE l.slug = ?",
+      slug
+    )][0];
+    return row ? row.name : this.getOldInviteName(slug);
   }
 
   listWishes() {
@@ -174,7 +263,7 @@ export default {
       return jsonResponse({ ok: true }, 204);
     }
 
-    if (url.pathname === "/api/wishes" || url.pathname === "/api/rsvp" || url.pathname === "/api/invites") {
+    if (url.pathname === "/api/wishes" || url.pathname === "/api/rsvp" || url.pathname === "/api/guests") {
       if (!env.WEDDING_STORE) {
         return jsonResponse({ ok: false, error: "Storage binding chưa sẵn sàng." }, 503);
       }
@@ -183,11 +272,21 @@ export default {
       const stub = env.WEDDING_STORE.get(id);
 
       try {
-        if (url.pathname === "/api/invites") {
-          if (request.method !== "POST") return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
+        if (url.pathname === "/api/guests") {
+          if (request.method === "GET") return jsonResponse({ ok: true, guests: await stub.listGuests() });
+          if (request.method === "DELETE") return jsonResponse(await stub.deleteGuest(url.searchParams.get("id")));
+          if (request.method !== "POST" && request.method !== "PATCH") {
+            return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
+          }
           const body = await request.json().catch(() => null);
-          const result = await stub.createInvite(body?.name);
-          return jsonResponse(result, result.ok ? 201 : 400);
+          if (!body) return jsonResponse({ ok: false, error: "Dữ liệu không hợp lệ." }, 400);
+          const result =
+            request.method === "PATCH"
+              ? await stub.updateGuest(body.id, body)
+              : Array.isArray(body.guests)
+                ? await stub.importGuests(body.guests)
+                : await stub.addGuest(body.name, body.zone, body.note);
+          return jsonResponse(result, result.ok ? 200 : 400);
         }
 
         if (url.pathname === "/api/wishes") {

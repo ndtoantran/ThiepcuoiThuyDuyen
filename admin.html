@@ -216,20 +216,78 @@
       font-size: 0.95rem;
     }
 
-    .link-gen-box {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-width: 560px;
+    /* Bảng khách mời kiểu trang tính: ô kẻ khung, tiêu đề và dòng thêm khách luôn hiện khi cuộn */
+    #panel-invite-link { padding: 12px; }
+    .sheet-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .sheet-bar .btn { padding: 6px 13px; font-size: 0.82rem; white-space: nowrap; }
+    .guest-summary { font-size: 0.88rem; color: var(--muted); }
+    .guest-summary strong { color: var(--green); }
+    .sheet-wrap { overflow: auto; max-height: 74vh; border: 1px solid #dcc3c6; }
+    #guest-table { border-collapse: separate; border-spacing: 0; table-layout: fixed; min-width: 820px; font-size: 0.86rem; }
+    #guest-table th, #guest-table td {
+      height: 32px;
+      padding: 0;
+      border: 0;
+      border-right: 1px solid #ead7d9;
+      border-bottom: 1px solid #ead7d9;
+      vertical-align: middle;
+      background: #ffffff;
     }
-    .link-preview {
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #fff6f6;
-      border: 1px dashed var(--primary);
-      word-break: break-all;
-      font-size: 0.9rem;
-      color: var(--deep);
+    #guest-table th { font-size: 0.8rem; text-transform: none; letter-spacing: 0; color: var(--deep); background: #f9e4e6; }
+    #guest-table thead tr:first-child th { position: sticky; top: 0; z-index: 2; padding: 0 9px; }
+    #guest-table thead tr + tr th { position: sticky; top: 33px; z-index: 2; background: #fdf3f4; border-bottom-color: #dcc3c6; }
+    #guest-table tfoot td { position: sticky; bottom: 0; z-index: 2; background: #fdf3f4; border-top: 1px solid #dcc3c6; border-bottom: 0; }
+    #guest-table .g-no { width: 40px; text-align: center; color: var(--muted); font-size: 0.78rem; background: #fdf3f4; }
+    #guest-table col.c-no { width: 40px; }
+    #guest-table col.c-zone { width: 128px; }
+    #guest-table col.c-link { width: 180px; }
+    #guest-table col.c-note { width: 220px; }
+    #guest-table col.c-status { width: 124px; }
+    #guest-table col.c-del { width: 34px; }
+    #guest-table .input, #guest-table .select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      height: 32px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+    }
+    #guest-table .select { padding: 0 4px; cursor: pointer; }
+    #guest-table .input:focus, #guest-table .select:focus { background: #ffffff; box-shadow: inset 0 0 0 2px var(--primary); }
+    #guest-table tbody tr:hover td { background: #fffafa; }
+    #guest-table .g-link > div { display: flex; align-items: center; gap: 8px; padding: 0 8px; }
+    #guest-table .g-link button, #guest-table .add-btn {
+      border: 0;
+      background: none;
+      font: inherit;
+      font-weight: 600;
+      color: var(--secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      height: 32px;
+    }
+    #guest-table .g-link button:hover, #guest-table .add-btn:hover { text-decoration: underline; }
+    #guest-table .g-link a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.78rem; color: var(--muted); }
+    #guest-table .add-btn { width: 100%; padding: 0 8px; text-align: left; color: var(--primary); }
+    #guest-table .g-status .select { color: var(--secondary); }
+    #guest-table .g-status.is-sent, #guest-table tbody tr:hover .g-status.is-sent { background: var(--green-bg); }
+    #guest-table .g-status.is-sent .select { color: var(--green); font-weight: 600; }
+    #guest-table .g-del button { width: 100%; height: 32px; border: 0; background: none; color: #c79a9e; font-size: 1.05rem; cursor: pointer; }
+    #guest-table .g-del button:hover { color: #a3262d; background: var(--red-bg); }
+    #guest-table .empty-state { padding: 30px 12px; }
+    @media (max-width: 700px) {
+      #guest-table { min-width: 0; width: 720px; }
+      #guest-table col.c-no { width: 32px; }
+      #guest-table col.c-zone { width: 112px; }
+      #guest-table col.c-link { width: 92px; }
+      #guest-table col.c-note { width: 172px; }
+      #guest-table .g-link a { display: none; }
+      #guest-table .input { font-size: 16px; }
     }
     .toast {
       position: fixed;
@@ -282,7 +340,7 @@
     <nav class="tabs" role="tablist">
       <button type="button" class="tab-btn active" data-tab="rsvp">Danh sách tham dự (RSVP)</button>
       <button type="button" class="tab-btn" data-tab="wishes">Danh sách lời chúc</button>
-      <button type="button" class="tab-btn" data-tab="invite-link">Tạo link mời riêng</button>
+      <button type="button" class="tab-btn" data-tab="invite-link">Khách mời &amp; link thiệp</button>
     </nav>
 
     <!-- TAB 1: RSVP -->
@@ -346,16 +404,53 @@
       </div>
     </section>
 
-    <!-- TAB 3: PERSONALIZED INVITE LINK -->
+    <!-- TAB 3: DANH SÁCH KHÁCH MỜI & LINK THIỆP -->
     <section class="panel" id="panel-invite-link" hidden>
-      <div class="link-gen-box">
-        <label for="guest-name-input" style="font-weight:600;color:var(--secondary);">Nhập tên khách mời muốn hiển thị trên phong bì:</label>
-        <input type="text" id="guest-name-input" class="input" style="max-width:100%;" placeholder="Ví dụ: Anh Minh và Gia Đình" maxlength="80" />
-        <div class="link-preview" id="generated-link"></div>
-        <div>
-          <button type="button" id="create-link-btn" class="btn btn-primary">Tạo link mời</button>
-          <button type="button" id="copy-link-btn" class="btn btn-primary" hidden>Sao chép link mời</button>
-        </div>
+      <div class="sheet-bar">
+        <p class="guest-summary" id="guest-summary"></p>
+        <button type="button" id="guest-import-btn" class="btn">⬆ Nhập từ Excel</button>
+        <input type="file" id="guest-import-file" accept=".xlsx" hidden />
+      </div>
+      <div class="sheet-wrap" id="guest-sheet">
+        <table id="guest-table">
+          <colgroup><col class="c-no" /><col /><col class="c-zone" /><col class="c-link" /><col class="c-status" /><col class="c-note" /><col class="c-del" /></colgroup>
+          <thead>
+            <tr>
+              <th class="g-no"></th>
+              <th>Tên khách mời</th>
+              <th>Zone</th>
+              <th>Link thiệp</th>
+              <th>Trạng thái</th>
+              <th>Note</th>
+              <th></th>
+            </tr>
+            <tr>
+              <th class="g-no" title="Lọc">▽</th>
+              <th><input type="text" id="guest-search" class="input" placeholder="Tìm tên..." aria-label="Tìm tên khách" /></th>
+              <th><select id="guest-filter-zone" class="select" aria-label="Lọc theo zone"></select></th>
+              <th></th>
+              <th><select id="guest-filter-sent" class="select" aria-label="Lọc theo trạng thái">
+                <option value="all">Tất cả</option>
+                <option value="0">Chưa gửi thiệp</option>
+                <option value="1">Đã gửi thiệp</option>
+              </select></th>
+              <th><input type="text" id="guest-search-note" class="input" placeholder="Tìm note..." aria-label="Tìm trong note" /></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="guest-tbody"></tbody>
+          <tfoot>
+            <tr>
+              <td class="g-no">+</td>
+              <td><input type="text" id="guest-add-name" class="input" placeholder="Thêm khách mới..." aria-label="Tên khách mới" maxlength="80" /></td>
+              <td><input type="text" id="guest-add-zone" class="input" list="zone-list" placeholder="Zone" aria-label="Zone của khách mới" maxlength="40" /></td>
+              <td colspan="2"><button type="button" id="guest-add-btn" class="add-btn">+ Thêm khách</button></td>
+              <td><input type="text" id="guest-add-note" class="input" placeholder="Note" aria-label="Note của khách mới" maxlength="200" /></td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+        <datalist id="zone-list"></datalist>
       </div>
     </section>
   </div>
@@ -368,6 +463,7 @@
       const $$ = (s) => Array.from(document.querySelectorAll(s));
       let allRsvps = [];
       let allWishes = [];
+      let allGuests = [];
 
       let toastTimer;
       function showToast(msg) {
@@ -492,18 +588,23 @@
 
       async function loadAll() {
         try {
-          const [rRes, wRes] = await Promise.all([
+          const [rRes, wRes, gRes] = await Promise.all([
             fetch("/api/rsvp", { cache: "no-store" }),
-            fetch("/api/wishes", { cache: "no-store" })
+            fetch("/api/wishes", { cache: "no-store" }),
+            fetch("/api/guests", { cache: "no-store" })
           ]);
           const rData = await rRes.json();
           const wData = await wRes.json();
+          const gData = await gRes.json();
           allRsvps = (rData && Array.isArray(rData.rsvps)) ? rData.rsvps : [];
           allWishes = (wData && Array.isArray(wData.wishes)) ? wData.wishes : [];
+          allGuests = (gData && Array.isArray(gData.guests)) ? gData.guests : [];
           updateStats();
           renderRsvps();
           renderWishes();
+          renderGuests();
         } catch (err) {
+          $("#guest-tbody").innerHTML = `<tr><td colspan="7" class="empty-state">Không tải được danh sách khách mời.</td></tr>`;
           $("#rsvp-tbody").innerHTML = `<tr><td colspan="8" class="empty-state">Không tải được dữ liệu từ máy chủ. Hãy kiểm tra lại đường truyền.</td></tr>`;
         }
       }
@@ -553,54 +654,335 @@
         showToast("Đã xuất file Excel (.csv)");
       });
 
-      // Personalized link generator
-      const baseOrigin = window.location.origin;
-      const nameInput = $("#guest-name-input");
-      const createBtn = $("#create-link-btn");
+      /* ===== Danh sách khách mời & link thiệp ===== */
+      const NEW_ZONE = "__new__";
+      const guestTbody = $("#guest-tbody");
+      const inviteUrl = (g) => `${window.location.origin}/moi-${g.slug}`;
+      const findGuest = (el) => allGuests.find((g) => String(g.id) === el.closest("tr").dataset.id);
+      const zoneNames = () => [...new Set(allGuests.map((g) => g.zone).filter(Boolean))];
+      const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
 
-      // Đổi tên thì link cũ không còn đúng, phải bấm tạo lại
-      function resetInviteLink() {
-        $("#generated-link").textContent = "Nhập tên khách rồi bấm Tạo link mời";
-        createBtn.hidden = false;
-        $("#copy-link-btn").hidden = true;
-      }
-
-      async function createInviteLink() {
-        const name = nameInput.value.trim();
-        if (!name) {
-          showToast("Vui lòng nhập tên khách mời.");
-          return nameInput.focus();
-        }
-        createBtn.disabled = true;
+      /** Gọi API khách mời; báo lỗi giúp và trả về null nếu không thành công. */
+      async function guestApi(method, body, query = "") {
         try {
-          const res = await fetch("/api/invites", {
-            method: "POST",
+          const res = await fetch(`/api/guests${query}`, {
+            method,
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name })
+            body: body && JSON.stringify(body)
           });
           const data = await res.json();
-          if (!data.ok) return showToast(data.error || "Chưa tạo được link, vui lòng thử lại.");
-          if (nameInput.value.trim() !== name) return;
-          $("#generated-link").textContent = `${baseOrigin}/moi-${data.slug}`;
-          createBtn.hidden = true;
-          $("#copy-link-btn").hidden = false;
+          if (data.ok) return data;
+          showToast(data.error || "Chưa lưu được, vui lòng thử lại.");
         } catch (_) {
-          showToast("Chưa tạo được link, hãy kiểm tra đường truyền.");
-        } finally {
-          createBtn.disabled = false;
+          showToast("Chưa lưu được, hãy kiểm tra đường truyền.");
         }
+        return null;
       }
 
-      nameInput.addEventListener("input", resetInviteLink);
-      nameInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !createBtn.hidden && !createBtn.disabled) createInviteLink();
+      function zoneOptions(selected) {
+        return (
+          `<option value=""></option>` +
+          zoneNames().map((z) => `<option value="${esc(z)}"${z === selected ? " selected" : ""}>${esc(z)}</option>`).join("") +
+          `<option value="${NEW_ZONE}">+ Tạo zone mới…</option>`
+        );
+      }
+
+      function linkCell(g) {
+        if (!g.slug) return `<div><button type="button" data-act="create">Tạo link</button></div>`;
+        return `<div><button type="button" data-act="copy">Sao chép</button><a href="${esc(inviteUrl(g))}" target="_blank" rel="noopener">moi-${esc(g.slug)}</a></div>`;
+      }
+
+      function updateGuestSummary(shown) {
+        const sent = allGuests.filter((g) => g.sent).length;
+        $("#guest-summary").innerHTML =
+          `Đã gửi thiệp <strong>${sent}</strong> / ${allGuests.length} khách` +
+          (shown < allGuests.length ? ` · đang hiện ${shown} khách` : "");
+      }
+
+      function refreshZones() {
+        const zones = zoneNames();
+        const filter = $("#guest-filter-zone");
+        const current = filter.value || "all";
+        filter.innerHTML =
+          `<option value="all">Tất cả</option>` +
+          zones.map((z) => `<option value="z:${esc(z)}">${esc(z)} (${allGuests.filter((g) => g.zone === z).length})</option>`).join("") +
+          (allGuests.some((g) => !g.zone) ? `<option value="z:">Chưa có zone</option>` : "");
+        filter.value = current;
+        if (filter.selectedIndex < 0) filter.value = "all";
+        $("#zone-list").innerHTML = zones.map((z) => `<option value="${esc(z)}"></option>`).join("");
+      }
+
+      function renderGuests() {
+        refreshZones();
+        const q = plain($("#guest-search").value.trim());
+        const noteQ = plain($("#guest-search-note").value.trim());
+        const zone = $("#guest-filter-zone").value;
+        const sent = $("#guest-filter-sent").value;
+        const rows = allGuests.filter(
+          (g) =>
+            (!q || plain(g.name).includes(q)) &&
+            (!noteQ || plain(g.note).includes(noteQ)) &&
+            (zone === "all" || zone === `z:${g.zone}`) &&
+            (sent === "all" || sent === String(g.sent))
+        );
+        updateGuestSummary(rows.length);
+        guestTbody.innerHTML = rows.length
+          ? rows
+              .map((g, i) => `
+            <tr data-id="${g.id}">
+              <td class="g-no">${i + 1}</td>
+              <td class="g-name"><input type="text" class="input" data-field="name" value="${esc(g.name)}" maxlength="80" aria-label="Tên khách mời" /></td>
+              <td class="g-zone"><select class="select" data-field="zone" aria-label="Zone">${zoneOptions(g.zone)}</select></td>
+              <td class="g-link">${linkCell(g)}</td>
+              <td class="g-status${g.sent ? " is-sent" : ""}"><select class="select" data-field="sent" aria-label="Trạng thái">
+                <option value="0">Chưa gửi thiệp</option>
+                <option value="1"${g.sent ? " selected" : ""}>Đã gửi thiệp</option>
+              </select></td>
+              <td><input type="text" class="input" data-field="note" value="${esc(g.note)}" title="${esc(g.note)}" maxlength="200" aria-label="Note" /></td>
+              <td class="g-del"><button type="button" data-act="delete" title="Xóa khách" aria-label="Xóa ${esc(g.name)}">×</button></td>
+            </tr>`)
+              .join("")
+          : `<tr><td colspan="7" class="empty-state">${
+              allGuests.length ? "Không có khách nào phù hợp." : "Chưa có khách mời. Bấm “Nhập từ Excel” hoặc thêm từng khách ở dòng cuối."
+            }</td></tr>`;
+      }
+
+      /** Lưu một thay đổi rồi chỉ cập nhật đúng dòng đó, để không mất ô đang gõ ở dòng khác. */
+      async function saveGuest(row, g, changes, message) {
+        const data = await guestApi("PATCH", { id: g.id, ...changes });
+        const oldSlug = g.slug;
+        if (data) Object.assign(g, data.guest);
+        if (!row.isConnected) return data;
+        const nameInput = row.querySelector('[data-field="name"]');
+        if (document.activeElement !== nameInput) nameInput.value = g.name;
+        const noteInput = row.querySelector('[data-field="note"]');
+        if (document.activeElement !== noteInput) noteInput.value = g.note;
+        noteInput.title = g.note;
+        const zoneSelect = row.querySelector('[data-field="zone"]');
+        if (zoneSelect.tagName === "SELECT") zoneSelect.value = g.zone;
+        const status = row.querySelector('[data-field="sent"]');
+        status.value = String(g.sent);
+        status.parentElement.classList.toggle("is-sent", !!g.sent);
+        if (g.slug !== oldSlug) row.querySelector(".g-link").innerHTML = linkCell(g);
+        updateGuestSummary(guestTbody.querySelectorAll("tr[data-id]").length);
+        if (data && message) showToast(message);
+        return data;
+      }
+
+      /** Đổi ô chọn zone thành ô gõ tên zone mới. Enter hoặc bấm ra ngoài để lưu, Esc để bỏ. */
+      function askNewZone(select, g) {
+        const row = select.closest("tr");
+        const input = document.createElement("input");
+        input.className = "input";
+        input.placeholder = "Tên zone mới";
+        input.maxLength = 40;
+        input.setAttribute("aria-label", "Tên zone mới");
+        select.replaceWith(input);
+        input.focus();
+        let done = false;
+        const finish = async (save) => {
+          if (done) return;
+          done = true;
+          const zone = input.value.trim();
+          input.replaceWith(select);
+          select.value = g.zone;
+          if (!save || !zone) return;
+          if (!(await saveGuest(row, g, { zone }, "Đã lưu zone."))) return;
+          // Zone mới phải có mặt trong ô chọn của mọi khách
+          refreshZones();
+          guestTbody.querySelectorAll('select[data-field="zone"]').forEach((s) => { s.innerHTML = zoneOptions(findGuest(s).zone); });
+        };
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") finish(true);
+          if (e.key === "Escape") finish(false);
+        });
+        input.addEventListener("blur", () => finish(true));
+      }
+
+      guestTbody.addEventListener("change", async (e) => {
+        const field = e.target.dataset.field;
+        if (!field) return;
+        const g = findGuest(e.target);
+        const row = e.target.closest("tr");
+        if (field === "sent") return saveGuest(row, g, { sent: e.target.value === "1" }, "Đã lưu trạng thái.");
+        if (field === "zone") {
+          if (e.target.value === NEW_ZONE) return askNewZone(e.target, g);
+          await saveGuest(row, g, { zone: e.target.value }, "Đã lưu zone.");
+          return refreshZones();
+        }
+        if (field === "note") return saveGuest(row, g, { note: e.target.value }, "Đã lưu note.");
+        const hadLink = g.slug;
+        if (await saveGuest(row, g, { name: e.target.value }) && g) {
+          showToast(hadLink && !g.slug ? "Đã lưu tên. Hãy tạo lại link cho khớp tên mới." : "Đã lưu tên khách.");
+        }
       });
-      createBtn.addEventListener("click", createInviteLink);
-      $("#copy-link-btn").addEventListener("click", () => {
-        const text = $("#generated-link").textContent;
-        navigator.clipboard.writeText(text).then(() => showToast("Đã sao chép link mời riêng!"));
+
+      guestTbody.addEventListener("keydown", (e) => {
+        const field = e.target.dataset.field;
+        if ((field !== "name" && field !== "note") || e.isComposing) return;
+        // Enter / mũi tên chuyển dòng như trang tính; rời ô là tự lưu
+        const step = { Enter: 1, ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const cells = [...guestTbody.querySelectorAll(`[data-field="${field}"]`)];
+        const next = cells[cells.indexOf(e.target) + step];
+        if (next) next.select();
+        else e.target.blur();
       });
-      resetInviteLink();
+
+      guestTbody.addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-act]");
+        if (!btn) return;
+        const g = findGuest(btn);
+        const row = btn.closest("tr");
+        if (btn.dataset.act === "copy") {
+          navigator.clipboard.writeText(inviteUrl(g)).then(
+            () => showToast(`Đã sao chép link của ${g.name}`),
+            () => showToast("Không sao chép được, vui lòng thử lại.")
+          );
+        } else if (btn.dataset.act === "create") {
+          btn.disabled = true;
+          // Gửi kèm tên đang có trong ô, để link luôn đúng tên vừa sửa
+          const name = row.querySelector('[data-field="name"]').value;
+          if (!(await saveGuest(row, g, { name, createLink: true }, "Đã tạo link."))) btn.disabled = false;
+        } else if (confirm(`Xóa ${g.name} khỏi danh sách?${g.slug ? " Link của khách này sẽ không còn hiện tên." : ""}`)) {
+          if (!(await guestApi("DELETE", null, `?id=${g.id}`))) return;
+          allGuests = allGuests.filter((x) => x !== g);
+          renderGuests();
+          showToast("Đã xóa khách.");
+        }
+      });
+
+      ["#guest-search", "#guest-search-note", "#guest-filter-zone", "#guest-filter-sent"].forEach((s) => $(s).addEventListener("input", renderGuests));
+
+      async function addGuest() {
+        const nameEl = $("#guest-add-name");
+        const name = nameEl.value.trim();
+        if (!name) {
+          showToast("Vui lòng nhập tên khách mời.");
+          return nameEl.focus();
+        }
+        $("#guest-add-btn").disabled = true;
+        // Đang lọc một zone mà để trống ô zone thì khách mới vào luôn zone đó
+        const filterZone = $("#guest-filter-zone").value;
+        const zone = $("#guest-add-zone").value.trim() || (filterZone === "all" ? "" : filterZone.slice(2));
+        const data = await guestApi("POST", { name, zone, note: $("#guest-add-note").value });
+        $("#guest-add-btn").disabled = false;
+        if (!data) return;
+        allGuests.push(data.guest);
+        nameEl.value = "";
+        $("#guest-add-note").value = "";
+        renderGuests();
+        if (!guestTbody.querySelector(`tr[data-id="${data.guest.id}"]`)) {
+          // Khách mới không khớp bộ lọc thì bỏ lọc để thấy ngay
+          $("#guest-search").value = "";
+          $("#guest-search-note").value = "";
+          $("#guest-filter-zone").value = "all";
+          $("#guest-filter-sent").value = "all";
+          renderGuests();
+        }
+        $("#guest-sheet").scrollTop = $("#guest-sheet").scrollHeight;
+        nameEl.focus();
+        showToast(`Đã thêm ${data.guest.name}`);
+      }
+      $("#guest-add-btn").addEventListener("click", addGuest);
+      ["#guest-add-name", "#guest-add-zone", "#guest-add-note"].forEach((sel) =>
+        $(sel).addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) addGuest(); })
+      );
+
+      /** Đọc sheet đầu tiên của file .xlsx ngay trên trình duyệt (xlsx là file zip chứa XML), trả về { "B2": "Hùng", ... } */
+      async function readFirstSheet(file) {
+        const buf = await file.arrayBuffer();
+        const view = new DataView(buf);
+        let end = buf.byteLength - 22;
+        while (end >= 0 && view.getUint32(end, true) !== 0x06054b50) end--;
+        if (end < 0) throw new Error("not a zip");
+        const entries = {};
+        let p = view.getUint32(end + 16, true);
+        for (let i = view.getUint16(end + 10, true); i > 0; i--) {
+          const nameLen = view.getUint16(p + 28, true);
+          entries[new TextDecoder().decode(new Uint8Array(buf, p + 46, nameLen))] = {
+            method: view.getUint16(p + 10, true),
+            size: view.getUint32(p + 20, true),
+            offset: view.getUint32(p + 42, true)
+          };
+          p += 46 + nameLen + view.getUint16(p + 30, true) + view.getUint16(p + 32, true);
+        }
+        const readXml = async (name) => {
+          const e = entries[name];
+          if (!e) return null;
+          const start = e.offset + 30 + view.getUint16(e.offset + 26, true) + view.getUint16(e.offset + 28, true);
+          let stream = new Blob([new Uint8Array(buf, start, e.size)]).stream();
+          if (e.method === 8) stream = stream.pipeThrough(new DecompressionStream("deflate-raw"));
+          return new DOMParser().parseFromString(await new Response(stream).text(), "application/xml");
+        };
+        const textOf = (el) => [...el.getElementsByTagNameNS("*", "t")].map((t) => t.textContent).join("");
+
+        const workbook = await readXml("xl/workbook.xml");
+        const rels = await readXml("xl/_rels/workbook.xml.rels");
+        const relId = [...workbook.getElementsByTagNameNS("*", "sheet")[0].attributes].find((a) => a.localName === "id" && a.prefix).value;
+        const target = [...rels.getElementsByTagNameNS("*", "Relationship")].find((r) => r.getAttribute("Id") === relId).getAttribute("Target");
+        const sheet = await readXml(target.startsWith("/") ? target.slice(1) : `xl/${target}`);
+        const shared = await readXml("xl/sharedStrings.xml");
+        const strings = shared ? [...shared.getElementsByTagNameNS("*", "si")].map(textOf) : [];
+
+        const cells = {};
+        for (const c of sheet.getElementsByTagNameNS("*", "c")) {
+          const v = c.getElementsByTagNameNS("*", "v")[0]?.textContent ?? "";
+          cells[c.getAttribute("r")] = (c.getAttribute("t") === "s" ? strings[+v] : v || textOf(c)).trim();
+        }
+        return cells;
+      }
+
+      /** File Excel chỉ ghi tên gọi, nên thêm "Bạn" ở trước cho lịch sự; tên đã có sẵn cách xưng hô (Em Quang) thì giữ nguyên. */
+      const withTitle = (name) =>
+        /^(bạn|anh|chị|em|cô|chú|bác|cậu|mợ|dì|ông|bà)\s/i.test(name.normalize("NFC")) ? name : `Bạn ${name}`;
+
+      /** Mỗi ô tiêu đề "Tên" mở đầu một nhóm khách; cột ngay bên phải ghi "Zone" thì lấy làm zone. */
+      function guestsFromCells(cells) {
+        const colNum = (s) => [...s].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+        const grid = {};
+        for (const [ref, value] of Object.entries(cells)) {
+          const [, col, row] = ref.match(/^([A-Z]+)(\d+)$/);
+          if (value) (grid[colNum(col)] ||= {})[row] = value;
+        }
+        const isName = (v) => /^(họ và )?tên( khách( mời)?)?$/i.test((v || "").normalize("NFC"));
+        const guests = [];
+        for (const col of Object.keys(grid).map(Number).sort((a, b) => a - b)) {
+          let zoneCol = null;
+          let started = false;
+          for (const row of Object.keys(grid[col]).map(Number).sort((a, b) => a - b)) {
+            const value = grid[col][row];
+            if (isName(value)) {
+              started = true;
+              zoneCol = /^(zone|nhóm)$/i.test((grid[col + 1]?.[row] || "").normalize("NFC")) ? col + 1 : null;
+            } else if (started) {
+              guests.push({ name: withTitle(value), zone: (zoneCol && grid[zoneCol]?.[row]) || "" });
+            }
+          }
+        }
+        return guests;
+      }
+
+      $("#guest-import-btn").addEventListener("click", () => $("#guest-import-file").click());
+      $("#guest-import-file").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        e.target.value = "";
+        if (!file) return;
+        let guests;
+        try {
+          guests = guestsFromCells(await readFirstSheet(file));
+        } catch (_) {
+          return showToast("Không đọc được file này, hãy chọn file Excel .xlsx.");
+        }
+        if (!guests.length) return showToast("Không thấy cột “Tên” trong sheet đầu tiên.");
+        if (!confirm(`Tìm thấy ${guests.length} khách trong sheet đầu tiên. Nhập vào danh sách?`)) return;
+        const data = await guestApi("POST", { guests });
+        if (!data) return;
+        allGuests = data.guests;
+        renderGuests();
+        showToast(data.added ? `Đã nhập ${data.added} khách.` : "Các khách trong file đã có sẵn trong danh sách.");
+      });
 
       loadAll();
     })();
