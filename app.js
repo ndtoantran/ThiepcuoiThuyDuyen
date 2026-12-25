@@ -65,7 +65,9 @@
     $("#reception-date-big").textContent = cfg.reception.banquetDateText || fullDate;
 
     const params = new URLSearchParams(window.location.search);
-    const urlGuest = (params.get("guest") || params.get("khach") || params.get("to") || "").trim();
+    // Link gọn /moi-...: máy chủ ghi sẵn tên khách vào thẻ guest-name. Link cũ ?guest=... vẫn dùng được
+    const inviteGuest = $('meta[name="guest-name"]')?.content;
+    const urlGuest = (inviteGuest || params.get("guest") || params.get("khach") || params.get("to") || "").trim();
     const guestName = urlGuest || "Quý Khách";
     $("#main-guest-name").textContent = guestName;
 

@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    [hidden] { display: none !important; }
     :root {
       --primary: #D25F65;
       --secondary: #b54b51;
@@ -349,10 +350,11 @@
     <section class="panel" id="panel-invite-link" hidden>
       <div class="link-gen-box">
         <label for="guest-name-input" style="font-weight:600;color:var(--secondary);">Nhập tên khách mời muốn hiển thị trên phong bì:</label>
-        <input type="text" id="guest-name-input" class="input" style="max-width:100%;" placeholder="Ví dụ: Anh Minh và Gia Đình" />
+        <input type="text" id="guest-name-input" class="input" style="max-width:100%;" placeholder="Ví dụ: Anh Minh và Gia Đình" maxlength="80" />
         <div class="link-preview" id="generated-link"></div>
         <div>
-          <button type="button" id="copy-link-btn" class="btn btn-primary">Sao chép link mời</button>
+          <button type="button" id="create-link-btn" class="btn btn-primary">Tạo link mời</button>
+          <button type="button" id="copy-link-btn" class="btn btn-primary" hidden>Sao chép link mời</button>
         </div>
       </div>
     </section>
@@ -553,17 +555,52 @@
 
       // Personalized link generator
       const baseOrigin = window.location.origin;
-      function updateInviteLink() {
-        const name = $("#guest-name-input").value.trim();
-        const url = name ? `${baseOrigin}/?guest=${encodeURIComponent(name)}` : `${baseOrigin}/`;
-        $("#generated-link").textContent = url;
+      const nameInput = $("#guest-name-input");
+      const createBtn = $("#create-link-btn");
+
+      // Đổi tên thì link cũ không còn đúng, phải bấm tạo lại
+      function resetInviteLink() {
+        $("#generated-link").textContent = "Nhập tên khách rồi bấm Tạo link mời";
+        createBtn.hidden = false;
+        $("#copy-link-btn").hidden = true;
       }
-      $("#guest-name-input").addEventListener("input", updateInviteLink);
+
+      async function createInviteLink() {
+        const name = nameInput.value.trim();
+        if (!name) {
+          showToast("Vui lòng nhập tên khách mời.");
+          return nameInput.focus();
+        }
+        createBtn.disabled = true;
+        try {
+          const res = await fetch("/api/invites", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name })
+          });
+          const data = await res.json();
+          if (!data.ok) return showToast(data.error || "Chưa tạo được link, vui lòng thử lại.");
+          if (nameInput.value.trim() !== name) return;
+          $("#generated-link").textContent = `${baseOrigin}/moi-${data.slug}`;
+          createBtn.hidden = true;
+          $("#copy-link-btn").hidden = false;
+        } catch (_) {
+          showToast("Chưa tạo được link, hãy kiểm tra đường truyền.");
+        } finally {
+          createBtn.disabled = false;
+        }
+      }
+
+      nameInput.addEventListener("input", resetInviteLink);
+      nameInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !createBtn.hidden && !createBtn.disabled) createInviteLink();
+      });
+      createBtn.addEventListener("click", createInviteLink);
       $("#copy-link-btn").addEventListener("click", () => {
         const text = $("#generated-link").textContent;
         navigator.clipboard.writeText(text).then(() => showToast("Đã sao chép link mời riêng!"));
       });
-      updateInviteLink();
+      resetInviteLink();
 
       loadAll();
     })();

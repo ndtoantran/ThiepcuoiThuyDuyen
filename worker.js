@@ -1,5 +1,29 @@
 import { DurableObject } from "cloudflare:workers";
 
+/** "Anh Toàn và người thương" -> "anh-toan-va-nguoi-thuong" */
+function slugify(text) {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[đĐ]/g, "d")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+const escapeAttr = (text) =>
+  text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** Ghi tên khách vào phần mô tả (khung xem trước trên Zalo) và thẻ guest-name để app.js hiện tên lên thiệp. */
+function personalizeHtml(html, name) {
+  const safe = escapeAttr(name);
+  return html
+    .replace(/<meta (?:name|property)="(?:description|og:description|twitter:description)"[^>]*>/g, (tag) =>
+      tag.replace("Quý Khách", () => safe)
+    )
+    .replace("</title>", () => `</title>\n  <meta name="guest-name" content="${safe}" />`);
+}
+
 /**
  * SQLite-backed Durable Object lưu trữ trực tuyến Lời chúc (wishes) & Xác nhận tham dự (rsvps)
  * cho Thiệp Nhà Gái (Lễ Vu Quy — Ngô Thùy Duyên & Trần Đình Toàn).
@@ -24,8 +48,33 @@ export class WeddingStore extends DurableObject {
           note TEXT NOT NULL DEFAULT '',
           created_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS invites (
+          slug TEXT PRIMARY KEY,
+          name TEXT NOT NULL UNIQUE,
+          created_at TEXT NOT NULL
+        );
       `);
     });
+  }
+
+  /** Tạo link mời gọn. Cùng một tên thì trả lại link cũ; khác tên mà trùng link (Toàn / Toán) thì thêm số ở cuối. */
+  createInvite(name) {
+    const cleanName = String(name || "").normalize("NFC").replace(/\s+/g, " ").trim().slice(0, 80);
+    if (!cleanName) return { ok: false, error: "Vui lòng nhập tên khách mời." };
+    const sql = this.ctx.storage.sql;
+    const existing = [...sql.exec("SELECT slug FROM invites WHERE name = ?", cleanName)][0];
+    if (existing) return { ok: true, name: cleanName, slug: existing.slug };
+
+    const base = slugify(cleanName) || "khach";
+    let slug = base;
+    for (let n = 2; [...sql.exec("SELECT 1 AS ok FROM invites WHERE slug = ?", slug)].length; n++) slug = `${base}-${n}`;
+    sql.exec("INSERT INTO invites (slug, name, created_at) VALUES (?, ?, ?)", slug, cleanName, new Date().toISOString());
+    return { ok: true, name: cleanName, slug };
+  }
+
+  getInviteName(slug) {
+    const row = [...this.ctx.storage.sql.exec("SELECT name FROM invites WHERE slug = ?", slug)][0];
+    return row ? row.name : "";
   }
 
   listWishes() {
@@ -115,6 +164,8 @@ function jsonResponse(data, status = 200) {
   });
 }
 
+const STORE_NAME = "thuyduyen-nhagai-2027";
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -123,15 +174,22 @@ export default {
       return jsonResponse({ ok: true }, 204);
     }
 
-    if (url.pathname === "/api/wishes" || url.pathname === "/api/rsvp") {
+    if (url.pathname === "/api/wishes" || url.pathname === "/api/rsvp" || url.pathname === "/api/invites") {
       if (!env.WEDDING_STORE) {
         return jsonResponse({ ok: false, error: "Storage binding chưa sẵn sàng." }, 503);
       }
 
-      const id = env.WEDDING_STORE.idFromName("thuyduyen-nhagai-2027");
+      const id = env.WEDDING_STORE.idFromName(STORE_NAME);
       const stub = env.WEDDING_STORE.get(id);
 
       try {
+        if (url.pathname === "/api/invites") {
+          if (request.method !== "POST") return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
+          const body = await request.json().catch(() => null);
+          const result = await stub.createInvite(body?.name);
+          return jsonResponse(result, result.ok ? 201 : 400);
+        }
+
         if (url.pathname === "/api/wishes") {
           if (request.method === "GET") {
             const wishes = await stub.listWishes();
@@ -180,6 +238,24 @@ export default {
       } catch (err) {
         return jsonResponse({ ok: false, error: "Lỗi máy chủ lưu trữ." }, 500);
       }
+    }
+
+    // Link mời riêng từng khách: /moi-anh-toan-va-nguoi-thuong
+    const invite = url.pathname.match(/^\/moi-([a-z0-9-]+?)\/?$/i);
+    if (invite && (request.method === "GET" || request.method === "HEAD")) {
+      if (url.pathname.endsWith("/")) return Response.redirect(url.origin + url.pathname.slice(0, -1), 302);
+      let name = "";
+      try {
+        name = await env.WEDDING_STORE.get(env.WEDDING_STORE.idFromName(STORE_NAME)).getInviteName(invite[1].toLowerCase());
+      } catch (_) {
+        // Không đọc được tên thì vẫn mở thiệp bình thường
+      }
+      const page = await env.ASSETS.fetch(new Request(new URL("/", url)));
+      const html = await page.text();
+      return new Response(name ? personalizeHtml(html, name) : html, {
+        status: page.status,
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" }
+      });
     }
 
     if (
