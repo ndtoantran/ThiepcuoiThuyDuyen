@@ -152,25 +152,6 @@ window.WEDDING_CONFIG = {
     }
   ],
 
-  // === 7. LỜI CHÚC MẪU BAN ĐẦU ===
-  initialWishes: [
-    {
-      name: "Chị Mai",
-      message: "Mừng ngày Vu Quy của Thùy Duyên! Chúc hai em trăm năm hạnh phúc, luôn yêu thương và đồng hành cùng nhau nhé!",
-      time: "Vừa xong"
-    },
-    {
-      name: "Anh Phước",
-      message: "Chúc Thùy Duyên và Đình Toàn sống bên nhau hòa thuận, gia đình sum vầy ấm êm.",
-      time: "1 giờ trước"
-    },
-    {
-      name: "Dì Minh",
-      message: "Mong hai cháu luôn trân trọng nhau, cùng nhau xây dựng tổ ấm tràn ngập tiếng cười.",
-      time: "Hôm qua"
-    }
-  ],
-
   // === THIỆP TỰ CHẠY (TỰ CUỘN XUỐNG) ===
   autoScroll: {
     enabled: true,

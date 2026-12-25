@@ -768,6 +768,8 @@ html.is-closed .t29-hero-text > * { animation-play-state: paused; }
   overflow-y: auto;
 }
 
+.wishes-empty { margin: auto; padding: 14px 10px; text-align: center; font-style: italic; font-size: 13px; line-height: 1.6; opacity: 0.8; }
+
 .wish-card {
   background: rgba(239, 215, 222, 0.55);
   border-radius: 10px;

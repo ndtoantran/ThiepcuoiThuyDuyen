@@ -315,6 +315,7 @@
 
   function initCombinedRsvpAndWishes() {
     let remoteWishes = null;
+    let wishesLoaded = false;
     let localWishes = loadLocalWishes();
 
     const form = $("#combined-form");
@@ -327,20 +328,26 @@
     const listEl = $("#wishes-list");
 
     function getDisplayWishes() {
-      const defaults = (cfg.initialWishes || []).slice();
       if (Array.isArray(remoteWishes)) {
-        const formatted = remoteWishes.map((w) => ({
+        return remoteWishes.map((w) => ({
           name: w.name,
           message: w.message,
           time: formatWishTime(w.created_at || w.time)
         }));
-        return [...formatted, ...defaults];
       }
-      return localWishes.length ? [...localWishes, ...defaults] : defaults;
+      return localWishes;
     }
 
     function renderWishes() {
-      listEl.innerHTML = getDisplayWishes()
+      const items = getDisplayWishes();
+      // Chưa có lời chúc nào thì mời khách viết, đợi tải xong mới hiện để không nháy
+      if (!items.length) {
+        listEl.innerHTML = wishesLoaded
+          ? `<p class="wishes-empty">Hãy là người đầu tiên gửi lời chúc đến cô dâu chú rể nhé!</p>`
+          : "";
+        return;
+      }
+      listEl.innerHTML = items
         .map(
           (w) => `
           <article class="wish-card">
@@ -355,16 +362,15 @@
     }
 
     async function fetchRemoteWishes() {
-      if (!canUseApi) return;
       try {
-        const res = await fetch("/api/wishes", { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.wishes)) {
-          remoteWishes = data.wishes;
-          renderWishes();
+        if (canUseApi) {
+          const res = await fetch("/api/wishes", { cache: "no-store" });
+          const data = res.ok ? await res.json() : null;
+          if (data && data.ok && Array.isArray(data.wishes)) remoteWishes = data.wishes;
         }
       } catch (_) {}
+      wishesLoaded = true;
+      renderWishes();
     }
 
     form.addEventListener("submit", async (e) => {
