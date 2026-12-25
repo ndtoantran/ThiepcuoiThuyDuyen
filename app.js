@@ -272,7 +272,7 @@
         toggleBtn.hidden = false;
         toggleBtn.textContent = expanded
           ? "THU GỌN BỚT ẢNH"
-          : `XEM THÊM TOÀN BỘ ẢNH CƯỚI (+${images.length - INITIAL_COUNT} ẢNH)`;
+          : "XEM THÊM TOÀN BỘ ẢNH CƯỚI";
       } else {
         toggleBtn.hidden = true;
       }
