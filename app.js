@@ -132,39 +132,6 @@
     setInterval(tick, 1000);
   }
 
-  /* ==================== 3. ADD TO CALENDAR (.ICS) ==================== */
-  function initAddToCalendar() {
-    $("#add-calendar-btn").addEventListener("click", () => {
-      const start = new Date(cfg.reception.isoDate);
-      const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
-      const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//ThiepCuoi//LeVuQuyThuyDuyen//VI",
-        "BEGIN:VEVENT",
-        `DTSTART:${fmt(start)}`,
-        `DTEND:${fmt(end)}`,
-        `SUMMARY:Lễ Vu Quy ${cfg.bride.fullName} & ${cfg.groom.fullName}`,
-        `LOCATION:${cfg.ceremony.placeTitle}, ${cfg.ceremony.placeAddress}`,
-        `DESCRIPTION:Trân trọng kính mời quý khách đến chung vui Lễ Vu Quy của ${cfg.bride.fullName} & ${cfg.groom.fullName}.`,
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
-
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Le-Vu-Quy-Thuy-Duyen-Dinh-Toan.ics";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast("Đã tải tệp lịch nhắc Lễ Vu Quy (.ics)");
-    });
-  }
-
   /* ==================== 4. SHARED LIGHTBOX ==================== */
   let activeLightboxList = [];
   let lightboxIdx = 0;
@@ -795,7 +762,6 @@
     initLoveStory();
     initAlbumAndLightbox();
     initCountdown();
-    initAddToCalendar();
     initCombinedRsvpAndWishes();
     initGiftModal();
     initCurtain();
