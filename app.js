@@ -213,6 +213,9 @@
   }
 
   /* ==================== 5. CÂU CHUYỆN TÌNH YÊU ==================== */
+  // Ảnh ở vị trí trước "shown" đã hiện rồi thì giữ nguyên, ảnh mới thì hiện dần khi cuộn tới
+  const photoAnim = (i, shown) => `data-anim="photo"${i < shown ? ' style="transition: none"' : ""}`;
+
   function initLoveStory() {
     const chapters = cfg.loveStory || [];
     const wrap = $("#love-timeline");
@@ -228,6 +231,7 @@
 
     const INITIAL_CHAPTERS = 3;
     let expanded = false;
+    let shown = 0;
 
     function render() {
       const visible = expanded ? chapters : chapters.slice(0, INITIAL_CHAPTERS);
@@ -239,7 +243,7 @@
             .map((p, pIdx) => {
               const isWide = Boolean(p.landscape) || photos.length === 1;
               return `
-                <button type="button" class="story-photo-btn${isWide ? " is-wide" : ""}" data-story-photo="${baseIdx + pIdx}" aria-label="${escapeHtml(p.caption || ch.title)}">
+                <button type="button" class="story-photo-btn${isWide ? " is-wide" : ""}" data-story-photo="${baseIdx + pIdx}" ${photoAnim(baseIdx + pIdx, shown)} aria-label="${escapeHtml(p.caption || ch.title)}">
                   <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.caption || ch.title)}" loading="lazy" />
                 </button>`;
             })
@@ -264,7 +268,10 @@
         toggleBtn.hidden = true;
       }
 
-      $$("[data-story-photo]", wrap).forEach((btn) => {
+      const photoBtns = $$("[data-story-photo]", wrap);
+      watchReveal(photoBtns, shown);
+      shown = photoBtns.length;
+      photoBtns.forEach((btn) => {
         btn.addEventListener("click", () => openSharedLightbox(flatStoryPhotos, Number(btn.dataset.storyPhoto) || 0));
       });
     }
@@ -281,13 +288,14 @@
     const toggleBtn = $("#album-toggle-btn");
     const INITIAL_COUNT = 6;
     let expanded = false;
+    let shown = 0;
 
     function renderGrid() {
       const visible = expanded ? images : images.slice(0, INITIAL_COUNT);
       grid.innerHTML = visible
         .map(
           (img, i) => `
-          <button type="button" class="album-item${img.landscape ? " is-landscape" : ""}" data-open-photo="${i}" aria-label="Xem ảnh ${i + 1}">
+          <button type="button" class="album-item${img.landscape ? " is-landscape" : ""}" data-open-photo="${i}" ${photoAnim(i, shown)} aria-label="Xem ảnh ${i + 1}">
             <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption || "Ảnh cưới")}" loading="${i < 4 ? "eager" : "lazy"}" />
           </button>`
         )
@@ -302,7 +310,10 @@
         toggleBtn.hidden = true;
       }
 
-      $$("[data-open-photo]", grid).forEach((btn) => {
+      const photoBtns = $$("[data-open-photo]", grid);
+      watchReveal(photoBtns, shown);
+      shown = photoBtns.length;
+      photoBtns.forEach((btn) => {
         btn.addEventListener("click", () => openSharedLightbox(images, Number(btn.dataset.openPhoto)));
       });
     }
@@ -742,17 +753,40 @@
   }
 
   /* Mỗi chữ / ảnh tự hiện khi cuộn tới (zoom, trượt trái / phải / lên / xuống) */
+  let revealObserver = null;
+
+  // Ảnh chưa tải xong thì đợi tải xong mới hiện, để khách thấy được hiệu ứng
+  function reveal(el) {
+    const img = el.matches("img") ? el : $("img", el);
+    const show = () => el.classList.add("is-visible");
+    if (!img || img.complete) { show(); return; }
+    img.addEventListener("load", show, { once: true });
+    img.addEventListener("error", show, { once: true });
+  }
+
+  // Trước khi mở thiệp chưa theo dõi gì; mở xong initScrollReveal gom tất cả
+  function watchReveal(els, shown = 0) {
+    els.forEach((el, i) => {
+      if (i < shown) el.classList.add("is-visible");
+      else if (revealObserver) revealObserver.observe(el);
+    });
+  }
+
   function initScrollReveal() {
+    if (revealObserver) return;
     const els = $$("[data-anim]");
-    if (!("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("is-visible")); return; }
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        obs.unobserve(entry.target);
-      });
-    }, { rootMargin: "0px 0px -6% 0px" });
-    els.forEach((el) => obs.observe(el));
+    if (!("IntersectionObserver" in window)) {
+      revealObserver = { observe: reveal };
+    } else {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          reveal(entry.target);
+          revealObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -6% 0px" });
+    }
+    watchReveal(els);
   }
 
   document.addEventListener("DOMContentLoaded", () => {

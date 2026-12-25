@@ -253,6 +253,8 @@ html.is-closed .t29-hero-text > * { animation-play-state: paused; }
 [data-anim="down"] { transform: translateY(-28px); }
 [data-anim="left"] { transform: translateX(-45%); }
 [data-anim="right"] { transform: translateX(45%); }
+[data-anim="photo"] { transform: translateY(44px) scale(0.92); }
+[data-anim="photo"]:nth-child(even) { transition-delay: 0.18s; }
 [data-anim].is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -636,10 +638,10 @@ html.is-closed .t29-hero-text > * { animation-play-state: paused; }
   animation: t29Breathe 2.6s ease-in-out infinite alternate;
 }
 
-/* Ảnh album phóng to thu nhỏ rất nhẹ như mẫu */
+/* Ảnh album phóng to thu nhỏ rất nhẹ như mẫu (dùng scale để không đè lên hiệu ứng xuất hiện) */
 @keyframes t29Breathe {
-  from { transform: scale(0.94); }
-  to { transform: scale(1); }
+  from { scale: 0.94; }
+  to { scale: 1; }
 }
 
 .album-item.is-landscape {
