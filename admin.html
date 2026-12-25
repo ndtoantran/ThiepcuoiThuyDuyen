@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Quản Lý Khách Mời &amp; Lời Chúc — Thùy Duyên &amp; Đình Toàn (Nhà Gái)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    [hidden] { display: none !important; }
     :root {
       --primary: #D25F65;
       --secondary: #b54b51;
@@ -23,6 +23,21 @@
       --red-bg: #fdecec;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    .login-card {
+      max-width: 380px;
+      margin: 14vh auto 0;
+      padding: 30px 26px;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(101, 18, 18, 0.1);
+      text-align: center;
+    }
+    .login-card .input { width: 100%; max-width: 100%; margin: 18px 0 12px; font-size: 16px; }
+    .login-card .btn { width: 100%; justify-content: center; }
+    .login-card .btn:disabled { opacity: 0.6; cursor: wait; }
+    .login-error { margin-top: 12px; font-size: 0.88rem; color: #a3262d; }
     body {
       font-family: "Inter", system-ui, -apple-system, sans-serif;
       background: linear-gradient(135deg, #fff5f5 0%, #ffefef 55%, #ffe9e9 100%);
@@ -306,7 +321,15 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <form class="login-card" id="login-form" hidden>
+    <h1 class="title">Quản Lý Khách Mời — Thùy Duyên &amp; Đình Toàn (Nhà Gái)</h1>
+    <p class="subtitle">Nhập mật khẩu để xem danh sách khách mời</p>
+    <input type="password" id="login-password" class="input" placeholder="Mật khẩu" aria-label="Mật khẩu" autocomplete="current-password" required />
+    <button type="submit" id="login-btn" class="btn btn-primary">Đăng nhập</button>
+    <p class="login-error" id="login-error" role="alert" hidden></p>
+  </form>
+
+  <div class="container" id="admin-app" hidden>
     <header class="header">
       <div>
         <h1 class="title">Quản Lý Khách Mời — Thùy Duyên &amp; Đình Toàn (Nhà Gái)</h1>
@@ -315,6 +338,7 @@
       <div class="header-actions">
         <button type="button" id="refresh-btn" class="btn btn-primary">↻ Làm mới dữ liệu</button>
         <a href="/" class="btn">← Quay lại thiệp cưới</a>
+        <button type="button" id="logout-btn" class="btn">Đăng xuất</button>
       </div>
     </header>
 
@@ -543,6 +567,7 @@
             if (!confirm("Xóa lượt xác nhận này?")) return;
             const id = btn.dataset.delRsvp;
             const res = await fetch(`/api/rsvp?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+            if (res.status === 401) return showLogin("Phiên đăng nhập đã hết hạn.");
             if (res.ok) {
               allRsvps = allRsvps.filter((x) => String(x.id) !== String(id));
               updateStats();
@@ -576,6 +601,7 @@
             if (!confirm("Xóa lời chúc này?")) return;
             const id = btn.dataset.delWish;
             const res = await fetch(`/api/wishes?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+            if (res.status === 401) return showLogin("Phiên đăng nhập đã hết hạn.");
             if (res.ok) {
               allWishes = allWishes.filter((x) => String(x.id) !== String(id));
               updateStats();
@@ -593,6 +619,7 @@
             fetch("/api/wishes", { cache: "no-store" }),
             fetch("/api/guests", { cache: "no-store" })
           ]);
+          if (rRes.status === 401) return showLogin("Phiên đăng nhập đã hết hạn.");
           const rData = await rRes.json();
           const wData = await wRes.json();
           const gData = await gRes.json();
@@ -670,6 +697,10 @@
             headers: { "Content-Type": "application/json" },
             body: body && JSON.stringify(body)
           });
+          if (res.status === 401) {
+            showLogin("Phiên đăng nhập đã hết hạn.");
+            return null;
+          }
           const data = await res.json();
           if (data.ok) return data;
           showToast(data.error || "Chưa lưu được, vui lòng thử lại.");
@@ -984,9 +1015,73 @@
         showToast(data.added ? `Đã nhập ${data.added} khách.` : "Các khách trong file đã có sẵn trong danh sách.");
       });
 
-      loadAll();
+      /* ===== Đăng nhập: mật khẩu được biến thành khóa PBKDF2 ngay tại đây, không gửi mật khẩu gốc đi ===== */
+      const SESSION_API = "/api/admin/session";
+      const PW_SALT = "7932e3ac362fbdb8f82ae5eafe8852b8";
+      const PW_ITERATIONS = 600000;
+
+      async function deriveKey(password) {
+        const salt = Uint8Array.from(PW_SALT.match(/../g), (h) => parseInt(h, 16));
+        const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+        const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: PW_ITERATIONS }, base, 256);
+        return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function showLogin(message) {
+        allRsvps = [];
+        allWishes = [];
+        allGuests = [];
+        updateStats();
+        renderRsvps();
+        renderWishes();
+        renderGuests();
+        $("#admin-app").hidden = true;
+        $("#login-form").hidden = false;
+        $("#login-error").textContent = message || "";
+        $("#login-error").hidden = !message;
+        $("#login-password").focus();
+      }
+
+      function showApp() {
+        $("#login-form").hidden = true;
+        $("#admin-app").hidden = false;
+        return loadAll();
+      }
+
+      $("#login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const input = $("#login-password");
+        const btn = $("#login-btn");
+        btn.disabled = true;
+        btn.textContent = "Đang kiểm tra...";
+        try {
+          const res = await fetch(SESSION_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ key: await deriveKey(input.value) })
+          });
+          const data = await res.json();
+          input.value = "";
+          if (data.ok) await showApp();
+          else showLogin(data.error);
+        } catch (_) {
+          showLogin("Không kết nối được máy chủ. Vui lòng thử lại.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Đăng nhập";
+        }
+      });
+
+      $("#logout-btn").addEventListener("click", async () => {
+        await fetch(SESSION_API, { method: "DELETE" }).catch(() => {});
+        showLogin("");
+      });
+
+      fetch(SESSION_API, { cache: "no-store" })
+        .then((res) => res.json())
+        .then((data) => (data.loggedIn ? showApp() : showLogin("")))
+        .catch(() => showLogin("Không kết nối được máy chủ. Vui lòng tải lại trang."));
     })();
   </script>
 </body>
 </html>
-

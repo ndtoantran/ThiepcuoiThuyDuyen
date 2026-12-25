@@ -1,5 +1,26 @@
 import { DurableObject } from "cloudflare:workers";
 
+/**
+ * Đăng nhập trang /admin.
+ * Trình duyệt biến mật khẩu thành khóa bằng PBKDF2 (xem admin.html), máy chủ chỉ giữ SHA-256 của khóa đó,
+ * nên không ở đâu lưu hay nhận mật khẩu gốc. Đổi mật khẩu: tạo lại cả PW_SALT trong admin.html và mã dưới đây.
+ */
+const ADMIN_KEY_HASH = "568bebc7ff1be5f9032f20ae6b73b3e8b967ab62fc78ce6699580e2d0b0d72aa";
+const SESSION_MS = 24 * 60 * 60 * 1000;
+const ATTEMPT_WINDOW_MS = 15 * 60 * 1000;
+const MAX_ATTEMPTS_PER_IP = 5;
+const MAX_ATTEMPTS_TOTAL = 100;
+
+const toHex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const sha256 = async (text) => toHex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+
+function safeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 const cleanText = (text, max) => String(text ?? "").normalize("NFC").replace(/\s+/g, " ").trim().slice(0, max).trim();
 
 /** "Anh Toàn và người thương" -> "anh-toan-va-nguoi-thuong" */
@@ -50,6 +71,15 @@ export class WeddingStore extends DurableObject {
           note TEXT NOT NULL DEFAULT '',
           created_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS admin_sessions (
+          token_hash TEXT PRIMARY KEY,
+          expires_at INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS admin_attempts (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          ip TEXT NOT NULL,
+          at INTEGER NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS invites (
           slug TEXT PRIMARY KEY,
           name TEXT NOT NULL UNIQUE,
@@ -70,6 +100,40 @@ export class WeddingStore extends DurableObject {
         );
       `);
     });
+  }
+
+  /** Trả về { ok, token } khi đúng mật khẩu; ghi nhận lượt thử trước khi so khớp để không lách được giới hạn. */
+  async login(key, ip) {
+    const sql = this.ctx.storage.sql;
+    const now = Date.now();
+    sql.exec("DELETE FROM admin_attempts WHERE at < ?", now - ATTEMPT_WINDOW_MS);
+    sql.exec("DELETE FROM admin_sessions WHERE expires_at < ?", now);
+    const total = [...sql.exec("SELECT COUNT(*) AS n FROM admin_attempts")][0].n;
+    const mine = [...sql.exec("SELECT COUNT(*) AS n FROM admin_attempts WHERE ip = ?", ip)][0].n;
+    if (mine >= MAX_ATTEMPTS_PER_IP || total >= MAX_ATTEMPTS_TOTAL) return { ok: false, locked: true };
+    sql.exec("INSERT INTO admin_attempts (ip, at) VALUES (?, ?)", ip, now);
+
+    if (!safeEqual(await sha256(key), ADMIN_KEY_HASH)) return { ok: false };
+
+    const token = toHex(crypto.getRandomValues(new Uint8Array(32)));
+    const tokenHash = await sha256(token);
+    sql.exec("INSERT INTO admin_sessions (token_hash, expires_at) VALUES (?, ?)", tokenHash, now + SESSION_MS);
+    sql.exec("DELETE FROM admin_attempts WHERE ip = ?", ip);
+    return { ok: true, token };
+  }
+
+  async checkSession(token) {
+    if (!token) return false;
+    const rows = [...this.ctx.storage.sql.exec(
+      "SELECT 1 AS ok FROM admin_sessions WHERE token_hash = ? AND expires_at > ?",
+      await sha256(token),
+      Date.now()
+    )];
+    return rows.length > 0;
+  }
+
+  async logout(token) {
+    if (token) this.ctx.storage.sql.exec("DELETE FROM admin_sessions WHERE token_hash = ?", await sha256(token));
   }
 
   /*
@@ -240,7 +304,7 @@ export class WeddingStore extends DurableObject {
   }
 }
 
-function jsonResponse(data, status = 200) {
+function jsonResponse(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
@@ -248,12 +312,23 @@ function jsonResponse(data, status = 200) {
       "Cache-Control": "no-store, no-cache, must-revalidate",
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type"
+      "Access-Control-Allow-Headers": "Content-Type",
+      ...extraHeaders
     }
   });
 }
 
 const STORE_NAME = "thuyduyen-nhagai-2027";
+const COOKIE = "admin_session";
+
+function sessionCookie(token, maxAgeSeconds) {
+  return { "Set-Cookie": `${COOKIE}=${token}; Path=/api; Max-Age=${maxAgeSeconds}; HttpOnly; Secure; SameSite=Strict` };
+}
+
+function readSessionToken(request) {
+  const match = (request.headers.get("Cookie") || "").match(/(?:^|;\s*)admin_session=([0-9a-f]{64})(?:;|$)/);
+  return match ? match[1] : "";
+}
 
 export default {
   async fetch(request, env) {
@@ -263,7 +338,7 @@ export default {
       return jsonResponse({ ok: true }, 204);
     }
 
-    if (url.pathname === "/api/wishes" || url.pathname === "/api/rsvp" || url.pathname === "/api/guests") {
+    if (url.pathname === "/api/wishes" || url.pathname === "/api/rsvp" || url.pathname === "/api/guests" || url.pathname === "/api/admin/session") {
       if (!env.WEDDING_STORE) {
         return jsonResponse({ ok: false, error: "Storage binding chưa sẵn sàng." }, 503);
       }
@@ -272,6 +347,38 @@ export default {
       const stub = env.WEDDING_STORE.get(id);
 
       try {
+        const token = readSessionToken(request);
+
+        if (url.pathname === "/api/admin/session") {
+          if (request.method === "GET") {
+            return jsonResponse({ ok: true, loggedIn: await stub.checkSession(token) });
+          }
+          if (request.method === "POST") {
+            const body = await request.json().catch(() => null);
+            const key = String(body?.key || "");
+            if (!/^[0-9a-f]{64}$/.test(key)) return jsonResponse({ ok: false, error: "Dữ liệu không hợp lệ." }, 400);
+            const result = await stub.login(key, request.headers.get("CF-Connecting-IP") || "unknown");
+            if (result.ok) return jsonResponse({ ok: true }, 200, sessionCookie(result.token, SESSION_MS / 1000));
+            if (result.locked) {
+              return jsonResponse({ ok: false, error: "Nhập sai quá nhiều lần. Vui lòng thử lại sau 15 phút." }, 429);
+            }
+            return jsonResponse({ ok: false, error: "Mật khẩu không đúng." }, 401);
+          }
+          if (request.method === "DELETE") {
+            await stub.logout(token);
+            return jsonResponse({ ok: true }, 200, sessionCookie("", 0));
+          }
+          return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
+        }
+
+        // Khách chỉ được gửi xác nhận / lời chúc và xem lời chúc; mọi thao tác còn lại phải đăng nhập
+        const isPublic =
+          url.pathname !== "/api/guests" &&
+          (request.method === "POST" || (request.method === "GET" && url.pathname === "/api/wishes"));
+        if (!isPublic && !(await stub.checkSession(token))) {
+          return jsonResponse({ ok: false, error: "Vui lòng đăng nhập." }, 401);
+        }
+
         if (url.pathname === "/api/guests") {
           if (request.method === "GET") return jsonResponse({ ok: true, guests: await stub.listGuests() });
           if (request.method === "DELETE") return jsonResponse(await stub.deleteGuest(url.searchParams.get("id")));
