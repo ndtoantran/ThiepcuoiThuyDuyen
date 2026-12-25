@@ -230,7 +230,7 @@
         toggleBtn.hidden = false;
         toggleBtn.textContent = expanded
           ? "THU GỌN CÂU CHUYỆN"
-          : `XEM TIẾP CÂU CHUYỆN (+${chapters.length - INITIAL_CHAPTERS} CHƯƠNG)`;
+          : "XEM TIẾP CÂU CHUYỆN";
       } else {
         toggleBtn.hidden = true;
       }

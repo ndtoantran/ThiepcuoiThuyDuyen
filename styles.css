@@ -536,6 +536,15 @@ html.is-closed .t29-hero-text > * { animation-play-state: paused; }
   margin-bottom: 8px;
 }
 
+/* Chữ viết tay nghiêng ra ngoài khung vài px. iPhone cắt đúng mép khung lúc chạy hiệu ứng
+   làm mất dấu chấm chữ i cuối dòng, nên nới khung ra hai bên, vị trí chữ giữ nguyên */
+.t29-venue-script,
+.t29-hero-names,
+.t29-couple-large {
+  padding-inline: 0.4em;
+  margin-inline: -0.4em;
+}
+
 .t29-venue-addr {
   text-wrap: balance;
   font-size: 12px;
