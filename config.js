@@ -125,7 +125,7 @@ window.WEDDING_CONFIG = {
       photos: [
         { src: "hinhanh_cauchuyentinhyeu/4.jpg", caption: "2021 - 2023 — Tháng năm bình yên bên nhau" },
         { src: "hinhanh_cauchuyentinhyeu/5.JPG", caption: "2021 - 2023 — Khoảnh khắc giản dị mà hạnh phúc" },
-        { src: "hinhanh_cauchuyentinhyeu/6.1.jpg", caption: "2021 - 2023 — Cùng nhau ngắm biển trời bao la", landscape: true },
+        { src: "hinhanh_cauchuyentinhyeu/6.1.jpg", caption: "2021 - 2023 — Cùng nhau ngắm biển trời bao la", landscape: true, focus: "center 85%" },
         { src: "hinhanh_cauchuyentinhyeu/6.jpg", caption: "2021 - 2023 — Kỷ niệm ngọt ngào" },
         { src: "hinhanh_cauchuyentinhyeu/7.jpg", caption: "2021 - 2023 — Tình yêu lớn dần theo năm tháng" }
       ]

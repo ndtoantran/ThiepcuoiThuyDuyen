@@ -211,7 +211,7 @@
               const isWide = Boolean(p.landscape) || photos.length === 1;
               return `
                 <button type="button" class="story-photo-btn${isWide ? " is-wide" : ""}" data-story-photo="${baseIdx + pIdx}" ${photoAnim(baseIdx + pIdx, shown)} aria-label="${escapeHtml(p.caption || ch.title)}">
-                  <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.caption || ch.title)}" loading="lazy" />
+                  <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.caption || ch.title)}" loading="lazy"${p.focus ? ` style="object-position: ${escapeHtml(p.focus)}"` : ""} />
                 </button>`;
             })
             .join("");
